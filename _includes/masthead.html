@@ -1,23 +1,30 @@
-{% include base_path %}
-
-<div class="masthead">
-  <div class="masthead__inner-wrap">
-    <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav">
-        <button><div class="navicon"></div></button>
-        <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg"><a href="{{ base_path }}/">{{ site.title }}</a></li>
-          {% for link in site.data.navigation.main %}
-            {% if link.url contains 'http' %}
-              {% assign domain = '' %}
-              {% else %}
-              {% assign domain = base_path %}
-            {% endif %}
-            <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}">{{ link.title }}</a></li>
-          {% endfor %}
-        </ul>
-        <ul class="hidden-links hidden"></ul>
-      </nav>
-    </div>
+<a class="lab-skip" href="#main">Skip to content</a>
+<header class="lab-header">
+  <div class="lab-wrap lab-header-inner">
+    <a class="lab-brand" href="{{ '/' | relative_url }}" aria-label="Keming Zhang Lab home">
+      <img src="{{ '/images/profile.png' | relative_url }}" width="35" height="35" alt="" />
+      <span>Keming Zhang <b>Lab</b></span>
+    </a>
+    <nav class="lab-nav" aria-label="Main navigation">
+      <button class="lab-toggle" type="button" aria-controls="lab-menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
+        Menu
+      </button>
+      <ul id="lab-menu">
+        <li><a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a></li>
+        {% for link in site.data.navigation.main %}
+          {% assign active = false %}
+          {% if page.url == link.url %}
+            {% assign active = 'page' %}
+          {% elsif page.collection == 'posts' and link.url == '/year-archive/' %}
+            {% assign active = 'location' %}
+          {% elsif page.collection and page.collection != 'posts' %}
+            {% assign collection_url = page.collection | prepend: '/' | append: '/' %}
+            {% if collection_url == link.url %}{% assign active = 'location' %}{% endif %}
+          {% endif %}
+          <li><a href="{{ link.url | relative_url }}"{% if active %} aria-current="{{ active }}"{% endif %}>{{ link.title | escape }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
   </div>
-</div>
+</header>

@@ -1,45 +1,40 @@
-
-    <!DOCTYPE html>
-    <html>
-    <head>
-    	<title>Leaflet debug page</title>
-
-    	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.0.0-beta.2/leaflet.css" />
-    	<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.0.0-beta.2/leaflet.js"></script>
-    	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-    	<link rel="stylesheet" href="leaflet_dist/screen.css" />
-
-    	<link rel="stylesheet" href="leaflet_dist/MarkerCluster.css" />
-    	<link rel="stylesheet" href="leaflet_dist/MarkerCluster.Default.css" />
-    	<script src="leaflet_dist/leaflet.markercluster-src.js"></script>
-    	<script src="org-locations.js"></script>
-
-    </head>
-    <body>
-
-    	<div id="map"></div>
-    	<span>Mouse over a cluster to see the bounds of its children and click a cluster to zoom to those bounds</span>
-    	<script type="text/javascript">
-    		var tiles = L.tileLayer('http://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
-              maxZoom: 18,
-              attribution: 'Tiles &copy; Esri &mdash; Source: Esri, DeLorme, NAVTEQ, USGS, Intermap, iPC, NRCAN, Esri Japan, METI, Esri China (Hong Kong), Esri (Thailand), TomTom, 2012'
-                    }),
-    			latlng = L.latLng(30, 10);
-    		var map = L.map('map', {center: latlng, zoom: 0.7, layers: [tiles]});
-    		var markers = L.markerClusterGroup({
-    			showCoverageOnHover: false,
-    			maxClusterRadius: 80
-    			});
-    		for (var i = 0; i < addressPoints.length; i++) {
-    			var a = addressPoints[i];
-    			var title = a[0];
-    			var marker = L.marker(new L.LatLng(a[1], a[2]), { title: title });
-    			marker.bindPopup(title);
-    			markers.addLayer(marker);
-    		}
-    		map.addLayer(markers);
-    		map.zoomIn();
-    	</script>
-    </body>
-    </html>
-    
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Conference locations</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.0.0-beta.2/leaflet.css">
+  <link rel="stylesheet" href="leaflet_dist/MarkerCluster.css">
+  <link rel="stylesheet" href="leaflet_dist/MarkerCluster.Default.css">
+  <link rel="stylesheet" href="leaflet_dist/screen.css">
+</head>
+<body>
+  <div id="map" role="region" aria-label="Conference locations" aria-describedby="map-help">
+    <p id="map-fallback">See the <a href="/talks/" target="_top">list of talks</a> for dates and locations.</p>
+  </div>
+  <p id="map-help" hidden>Select a marker to see its location or a cluster to zoom in.</p>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.0.0-beta.2/leaflet.js"></script>
+  <script src="leaflet_dist/leaflet.markercluster-src.js"></script>
+  <script src="org-locations.js"></script>
+  <script>
+    if (window.L && L.markerClusterGroup && window.addressPoints && addressPoints.length) {
+      var tiles = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 18,
+        attribution: 'Tiles &copy; Esri &mdash; Source: Esri, DeLorme, NAVTEQ, USGS, Intermap, iPC, NRCAN, Esri Japan, METI, Esri China (Hong Kong), Esri (Thailand), TomTom, 2012'
+      });
+      var markers = L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 60 });
+      addressPoints.forEach(function (point) {
+        var name = point[0].trim();
+        var marker = L.marker([point[1], point[2]], { title: name, alt: name });
+        markers.addLayer(marker.bindPopup(name));
+      });
+      document.getElementById('map-fallback').hidden = true;
+      document.getElementById('map-help').hidden = false;
+      var map = L.map('map', { layers: [tiles], scrollWheelZoom: false });
+      map.fitBounds(markers.getBounds(), { padding: [32, 48], maxZoom: 6 });
+      map.addLayer(markers);
+    }
+  </script>
+</body>
+</html>

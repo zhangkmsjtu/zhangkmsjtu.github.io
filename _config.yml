@@ -7,10 +7,10 @@
 
 # Site Settings
 locale                   : "en-US"
-title                    : "Keming Zhang'Lab / Academic HomePage"
+title                    : "Keming Zhang Lab"
 title_separator          : "-"
 name                     : &name "Keming Zhang"
-description              : &description "personal description"
+description              : &description "Keming Zhang’s research group at the University of Shanghai for Science and Technology studies optical measurement and experimental mechanics."
 url                      : https://zhangkmsjtu.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "zhangkmsjtu/zhangkmsjtu.github.io"
@@ -90,7 +90,7 @@ author:
   email            :
   researchgate     : "https://www.researchgate.net/profile/Keming-Zhang-2"
   uri              : 
-  usst             : "http://www.usst.edu.cn/main.htm"
+  usst             : "https://www.usst.edu.cn/"
   bitbucket        :
   codepen          :
   dribbble         :

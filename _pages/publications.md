@@ -6,7 +6,7 @@ author_profile: true
 ---
 
 {% if site.author.researchgate %}
-  You can also find our articles on <a href="{{site.author.researchgate}}">my ResearchGate profile</a>.
+  <a class="lab-external" href="{{ site.author.researchgate }}">More publications on ResearchGate ↗</a>
 {% endif %}
 
 {% include base_path %}
@@ -17,5 +17,4 @@ author_profile: true
   {% endunless %}
 {% endfor %}
 
-![Light-mech](/images/光波.png)
-
+<img loading="lazy" src="/images/光波.png" alt="Optical wave diagram" />

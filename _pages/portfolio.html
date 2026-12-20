@@ -5,10 +5,18 @@ permalink: /portfolio/
 author_profile: true
 ---
 
-{% include base_path %}
-
-
-{% for post in site.portfolio %}
-  {% include archive-single.html %}
-{% endfor %}
-
+<div class="lab-portfolios">
+  {% for post in site.portfolio %}
+    <a href="{{ post.url | relative_url }}">
+      {% if post.url contains 'students' %}
+        <img src="/images/2493466.jpg" alt="" />
+        <h2>{{ post.title }}</h2>
+        <span lang="zh-CN">学生与毕业生 · 科研成果和合影 →</span>
+      {% else %}
+        <img src="/images/DSCP.jpg" alt="" />
+        <h2>{{ post.title }}</h2>
+        <span lang="zh-CN">实验设备与光学测量 →</span>
+      {% endif %}
+    </a>
+  {% endfor %}
+</div>

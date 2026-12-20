@@ -7,13 +7,19 @@ redirect_from:
   - /wordpress/blog-posts/
 ---
 
-{% include base_path %}
-{% capture written_year %}'None'{% endcapture %}
-{% for post in site.posts %}
-  {% capture year %}{{ post.date | date: '%Y' }}{% endcapture %}
-  {% if year != written_year %}
-    <h2 id="{{ year | slugify }}" class="archive__subtitle">{{ year }}</h2>
-    {% capture written_year %}{{ year }}{% endcapture %}
-  {% endif %}
-  {% include archive-single.html %}
-{% endfor %}
+<div class="lab-searchbar" hidden>
+  <label for="lab-search">Search posts <span lang="zh-CN">搜索文章</span></label>
+  <input id="lab-search" type="search" placeholder="Title, topic or year · 标题、主题或年份" aria-controls="lab-posts" />
+  <span id="lab-search-count" role="status"></span>
+</div>
+<ul class="lab-posts" id="lab-posts">
+  {% assign previous_year = '' %}
+  {% for post in site.posts %}
+    {% assign year = post.date | date: '%Y' %}
+    <li{% if year != previous_year %} id="{{ year }}"{% endif %} data-tags="{{ post.tags | join: ' ' | escape }}">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time>
+      <a href="{{ post.url | relative_url }}" rel="permalink">{{ post.title | strip_html | escape }}</a>
+    </li>
+    {% assign previous_year = year %}
+  {% endfor %}
+</ul>

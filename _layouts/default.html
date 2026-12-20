@@ -11,19 +11,18 @@ layout: compress
     {% include head/custom.html %}
   </head>
 
-  <body>
+  <body id="top" class="lab-site{% if page.url == '/' %} lab-home{% endif %}">
 
     {% include browser-upgrade.html %}
     {% include masthead.html %}
 
     {{ content }}
 
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
+    <footer class="lab-footer">
+      <div class="lab-wrap">
         {% include footer.html %}
-      </footer>
-    </div>
+      </div>
+    </footer>
 
     {% include scripts.html %}
 
