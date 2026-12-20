@@ -6,3 +6,6 @@
 
 # Draw.io Chromium browser profile
 /.drawio-chrome/
+
+# Local Visual Studio Code environment
+/.vscode/
