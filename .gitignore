@@ -9,3 +9,8 @@
 
 # Local Visual Studio Code environment
 /.vscode/
+
+# Local development and synchronization settings
+*.DotSettings.user
+/.idea/
+/.stfolder/

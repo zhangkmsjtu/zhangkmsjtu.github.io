@@ -7,7 +7,7 @@ redirect_from:
   - /about.html
 ---
 <!--（请在电脑浏览器中打开以浏览全部）  -->
-<!--<iframe width="560" height="315" src="https://www.youtube.com/embed/iu4QsRcmD2Y?si=J_eFWuByqZKUPAwH" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe> -->
+<!--<iframe width="560" height="315" src="https://www.youtube.com/embed/iu4QsRcmD2Y" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe> -->
 <!--注释格式-->
 
 <video width="560" height="315" controls>
@@ -54,7 +54,7 @@ redirect_from:
 </style>
 
 <div class="video-container">
-  <iframe src="https://www.bilibili.com/video/BV1mugJz5Efi/?spm_id_from=333.337.search-card.all.click&vd_source=36daf9334c605744c2e2652377e03afc" 
+  <iframe src="https://www.bilibili.com/video/BV1mugJz5Efi/"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
     allowfullscreen>
   </iframe>
