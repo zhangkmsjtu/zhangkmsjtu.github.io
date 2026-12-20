@@ -3,3 +3,6 @@
 **/*.suo
 **/*.slnx.sqlite*
 **/VSWorkspaceState.json
+
+# Draw.io Chromium browser profile
+/.drawio-chrome/
