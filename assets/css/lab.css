@@ -194,7 +194,8 @@ html:has(.lab-viewer[open]) { overflow: hidden; }
 .lab-site .lab-posts a:hover { color: var(--teal); text-decoration: underline; }
 .lab-site .lab-portfolios { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px; }
 .lab-site .lab-portfolios a { text-decoration: none; }
-.lab-portfolios img { width: 100%; aspect-ratio: 1.52; object-fit: cover; display: block; border-radius: 6px; }
+.lab-portfolios img { width: 100%; aspect-ratio: 1.52; object-fit: contain; display: block; border-radius: 6px; }
+.lab-portfolios .lab-work-cover { background: #000; }
 .lab-portfolios h2 { color: var(--ink); font: 500 26px/1.2 var(--serif); margin: 18px 0 6px; border: 0; padding: 0; }
 .lab-portfolios a:hover h2 { text-decoration: underline; color: var(--teal); }
 .lab-portfolios span { font-size: 15px; }
