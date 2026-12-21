@@ -63,19 +63,33 @@
 
   const search = document.querySelector('#lab-search');
   if (search) {
-    const articles = Array.from(document.querySelectorAll('.lab-posts li'));
     const output = document.querySelector('#lab-search-count');
     const normalize = text => text.toLowerCase().normalize('NFKC').trim();
-    const titles = articles.map(row => normalize(row.textContent + ' ' + row.dataset.tags));
+    const years = Array.from(document.querySelectorAll('.lab-year'), section => ({
+      section,
+      link: document.querySelector('.lab-year-index a[href="#' + section.getAttribute('aria-labelledby') + '"]'),
+      entries: Array.from(section.querySelectorAll('.lab-posts li'), row => ({
+        row,
+        text: normalize([row.querySelector('h3').textContent, row.querySelector('time').textContent, row.dataset.tags].join(' '))
+      }))
+    }));
     function filter() {
       const terms = normalize(search.value).split(/\s+/);
       let matches = 0;
-      articles.forEach((row, i) => {
-        row.hidden = !terms.every(part => titles[i].includes(part));
-        if (!row.hidden) matches++;
-      });
+      for (const { section, link, entries } of years) {
+        let visible = 0;
+        for (const { row, text } of entries) {
+          row.hidden = !terms.every(part => text.includes(part));
+          if (!row.hidden) visible++;
+        }
+        section.hidden = visible === 0;
+        if (link) link.hidden = section.hidden;
+        matches += visible;
+      }
       output.textContent = matches ? matches + (matches === 1 ? ' post' : ' posts') : 'No matching posts · 未找到相关文章';
     }
+    const query = new URLSearchParams(location.search).get('q');
+    if (query !== null) search.value = query;
     search.closest('.lab-searchbar').hidden = false;
     search.addEventListener('input', filter);
     window.addEventListener('pageshow', filter);

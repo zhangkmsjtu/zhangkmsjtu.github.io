@@ -173,5 +173,8 @@ This allows you to denote <var>variables</var>.
 
 {% include base_path %}
 {% for post in site.pages %}
-{% include archive-single.html %}
+  {% assign archive_title = post.title | default: '' | strip_html | strip %}
+  {% if archive_title != '' %}
+  {% include archive-single.html %}
+  {% endif %}
 {% endfor %}

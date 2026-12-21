@@ -3,6 +3,9 @@ layout: archive
 permalink: /year-archive/
 title: "Blog posts"
 author_profile: true
+archive_intros:
+  "/posts/2022/0830/jupyter-1-zkm": "在 Jupyter 中用 NumPy 生成数据，用 Matplotlib 绘制曲线、调整线型和坐标轴，并保存图片。"
+  "/posts/2023/0201/blog-post-1-name": "介绍 Visual Studio 与 Qt 的版本搭配，以及 VS2019 和 Qt 开发环境的安装与配置。"
 redirect_from:
   - /wordpress/blog-posts/
 ---
@@ -12,14 +15,51 @@ redirect_from:
   <input id="lab-search" type="search" placeholder="Title, topic or year · 标题、主题或年份" aria-controls="lab-posts" />
   <span id="lab-search-count" role="status"></span>
 </div>
-<ul class="lab-posts" id="lab-posts">
-  {% assign previous_year = '' %}
-  {% for post in site.posts %}
-    {% assign year = post.date | date: '%Y' %}
-    <li{% if year != previous_year %} id="{{ year }}"{% endif %} data-tags="{{ post.tags | join: ' ' | escape }}">
-      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time>
-      <a href="{{ post.url | relative_url }}" rel="permalink">{{ post.title | strip_html | escape }}</a>
-    </li>
-    {% assign previous_year = year %}
+{% assign years = site.posts | group_by_exp: "entry", "entry.date | date: '%Y'" %}
+<nav class="lab-year-index" aria-label="Browse posts by year">
+  {% for group in years %}
+    <a href="#{{ group.name }}">{{ group.name }}</a>
   {% endfor %}
-</ul>
+</nav>
+<div id="lab-posts">
+  {% for group in years %}
+    <section class="lab-year" aria-labelledby="{{ group.name }}">
+      <h2 id="{{ group.name }}">{{ group.name }}</h2>
+      <ul class="lab-posts">
+        {% for post in group.items %}
+          {% assign preview = post.excerpt | markdownify %}
+          {% assign summary = preview | split: '</p>' | first | strip_html | strip %}
+          {% if summary == '' %}{% assign summary = preview | strip_html | strip %}{% endif %}
+          {% comment %}Podcast previews start with the title and artwork. The first paragraph after the player link is the introduction.{% endcomment %}
+          {% if preview contains '<img ' and post.content contains '</blockquote>' %}
+            {% assign blocks = post.content | split: '</blockquote>' %}
+            {% assign intro = blocks[1] | split: '</p>' | first | strip_html | strip %}
+            {% if intro != '' %}{% assign summary = intro %}{% endif %}
+          {% endif %}
+          {% assign summary = page.archive_intros[post.url] | default: summary %}
+          {% assign illustrations = preview | split: '<img ' %}
+          <li data-tags="{{ post.tags | join: ' ' | escape }}">
+            <a class="lab-post-entry" href="{{ post.url | relative_url }}" rel="permalink" aria-labelledby="entry-{{ group.name }}-{{ forloop.index }}">
+              <div class="lab-post-copy">
+                <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time>
+                <h3 id="entry-{{ group.name }}-{{ forloop.index }}">{{ post.title | strip_html | escape_once }}</h3>
+                {% if summary != '' %}
+                  <p class="lab-post-summary">{{ summary | normalize_whitespace | truncate: 135, '…' | escape_once }}</p>
+                {% endif %}
+              </div>
+              {% if illustrations.size > 1 %}
+                <div class="lab-post-images">
+                  {% for image in illustrations offset:1 %}
+                    {% assign src = image | split: 'src="' | last | split: '"' | first %}
+                    {% assign alt = image | split: 'alt="' | last | split: '"' | first %}
+                    <img src="{{ src | escape_once }}" alt="{% if image contains 'alt="' %}{{ alt | escape_once }}{% endif %}" loading="lazy" decoding="async">
+                  {% endfor %}
+                </div>
+              {% endif %}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endfor %}
+</div>

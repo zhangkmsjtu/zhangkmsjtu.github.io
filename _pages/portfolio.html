@@ -9,8 +9,9 @@ author_profile: true
   {% for post in site.portfolio %}
     <a href="{{ post.url | relative_url }}">
       {% if post.url contains 'students' %}
-        <img class="lab-work-cover" src="/images/students/微信图片_于帝伟.png" alt="" />
+        <img class="lab-work-cover" src="/images/2493466.jpg" width="1280" height="640" alt="星空下的金字塔" />
         <h2>{{ post.title }}</h2>
+        <p class="lab-portfolio-quote" lang="zh-CN">{{ post.excerpt | strip_html | strip | escape_once }}</p>
         <span lang="zh-CN">学生与毕业生 · 科研成果和合影 →</span>
       {% else %}
         <img src="/images/DSCP.jpg" alt="" />

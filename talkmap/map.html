@@ -4,37 +4,21 @@
   <meta charset="utf-8">
   <title>Conference locations</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.0.0-beta.2/leaflet.css">
-  <link rel="stylesheet" href="leaflet_dist/MarkerCluster.css">
-  <link rel="stylesheet" href="leaflet_dist/MarkerCluster.Default.css">
+  <link rel="stylesheet" href="/assets/student-maps/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/assets/student-maps/cluster/MarkerCluster.css">
+  <link rel="stylesheet" href="/assets/student-maps/cluster/MarkerCluster.Default.css">
   <link rel="stylesheet" href="leaflet_dist/screen.css">
 </head>
 <body>
-  <div id="map" role="region" aria-label="Conference locations" aria-describedby="map-help">
-    <p id="map-fallback">See the <a href="/talks/" target="_top">list of talks</a> for dates and locations.</p>
-  </div>
-  <p id="map-help" hidden>Select a marker to see its location or a cluster to zoom in.</p>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.0.0-beta.2/leaflet.js"></script>
-  <script src="leaflet_dist/leaflet.markercluster-src.js"></script>
+  <header>
+    <a href="/talks/" target="_top">All talks</a>
+    <button id="reset" type="button" hidden>Show all cities</button>
+  </header>
+  <div id="map" role="region" aria-label="Conference locations" hidden></div>
+  <p id="cities"></p>
+  <script src="/assets/student-maps/leaflet/leaflet.js"></script>
+  <script src="/assets/student-maps/cluster/leaflet.markercluster.js"></script>
   <script src="org-locations.js"></script>
-  <script>
-    if (window.L && L.markerClusterGroup && window.addressPoints && addressPoints.length) {
-      var tiles = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
-        maxZoom: 18,
-        attribution: 'Tiles &copy; Esri &mdash; Source: Esri, DeLorme, NAVTEQ, USGS, Intermap, iPC, NRCAN, Esri Japan, METI, Esri China (Hong Kong), Esri (Thailand), TomTom, 2012'
-      });
-      var markers = L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 60 });
-      addressPoints.forEach(function (point) {
-        var name = point[0].trim();
-        var marker = L.marker([point[1], point[2]], { title: name, alt: name });
-        markers.addLayer(marker.bindPopup(name));
-      });
-      document.getElementById('map-fallback').hidden = true;
-      document.getElementById('map-help').hidden = false;
-      var map = L.map('map', { layers: [tiles], scrollWheelZoom: false });
-      map.fitBounds(markers.getBounds(), { padding: [32, 48], maxZoom: 6 });
-      map.addLayer(markers);
-    }
-  </script>
+  <script src="map.js"></script>
 </body>
 </html>

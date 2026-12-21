@@ -14,7 +14,7 @@ tags:
 本地图片
 ======
 ```
-![ant]](/images/ant.jpg "蚂蚁")
+![ant](/images/ant.jpg "蚂蚁")
 ```
 渲染效果如下：  
 ![ant](/images/ant.jpg "蚂蚁")
@@ -24,7 +24,7 @@ tags:
 ======
 给图片增加链接，请将图像的Markdown括在方括号中，然后将链接添加在圆括号中。  
 ```
-[![profile](/images/profile.png)](zhangkmsjtu.github.io)
+[![profile](/images/profile.png)](https://zhangkmsjtu.github.io/)
 ```
 渲染效果如下：  
-[![profile](/images/profile.png)](zhangkmsjtu.github.io)
+[![profile](/images/profile.png)](https://zhangkmsjtu.github.io/)

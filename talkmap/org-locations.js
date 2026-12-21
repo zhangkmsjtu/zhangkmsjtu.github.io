@@ -33,10 +33,5 @@ var addressPoints = [
     "Jiaxing, China",
     30.7474425,
     120.7510971
-  ],
-  [
-    "Shanghai, China ",
-    31.2312707,
-    121.4700152
   ]
 ];
