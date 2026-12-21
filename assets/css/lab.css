@@ -107,9 +107,14 @@ body.lab-site {
 .lab-topics, .lab-videos { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
 .lab-topics section:first-child { padding-right: clamp(32px,4vw,64px); }
 .lab-topics section + section { border-left: 1px solid #cedede; padding-left: clamp(32px,4vw,64px); }
+@media (min-width: 821px) {
+  @supports (grid-template-rows: subgrid) {
+    .lab-topics > section { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+  }
+}
 .lab-topic-name { gap: 20px; }
 .lab-topic-name img { flex-shrink: 0; width: 68px; }
-.lab-topic-name h3 { font-size: clamp(23px,2vw,29px); letter-spacing: -.022em; line-height: 1.2; }
+.lab-topic-name h3 { font-size: clamp(23px,1.85vw,26px); text-wrap: balance; letter-spacing: -.022em; line-height: 1.2; }
 .lab-topic-name p { font-size: 15px; color: var(--teal); margin-top: 5px; }
 .lab-topics ul { list-style: none; margin-top: 21px; }
 .lab-topics li { position: relative; padding: 6px 0 6px 20px; font-size: 16px; line-height: 1.55; }

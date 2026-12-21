@@ -6,6 +6,13 @@ author_profile: true
 archive_intros:
   "/posts/2022/0830/jupyter-1-zkm": "在 Jupyter 中用 NumPy 生成数据，用 Matplotlib 绘制曲线、调整线型和坐标轴，并保存图片。"
   "/posts/2023/0201/blog-post-1-name": "介绍 Visual Studio 与 Qt 的版本搭配，以及 VS2019 和 Qt 开发环境的安装与配置。"
+legacy_sections:
+  "/posts/2023/0131/cmake-1-zkm": "cmake工作流程图"
+  "/posts/2023/0124/structurelight-1-zkm": "1理想的双目测距模型"
+  "/posts/2022/0830/jupyter-1-zkm": "import"
+  "/posts/2022/0827/markdown-3-zkm": "markdown换行语法两个空格回车"
+  "/posts/2022/0826/markdown-2-zkm": "markdown段落"
+  "/2025-07-27-卫星设计与工程/": "2026"
 redirect_from:
   - /wordpress/blog-posts/
 ---
@@ -16,6 +23,7 @@ redirect_from:
   <span id="lab-search-count" role="status"></span>
 </div>
 {% assign years = site.posts | group_by_exp: "entry", "entry.date | date: '%Y'" %}
+{% assign active_years = years | map: 'name' %}
 <nav class="lab-year-index" aria-label="Browse posts by year">
   {% for group in years %}
     <a href="#{{ group.name }}">{{ group.name }}</a>
@@ -38,7 +46,11 @@ redirect_from:
           {% endif %}
           {% assign summary = page.archive_intros[post.url] | default: summary %}
           {% assign illustrations = preview | split: '<img ' %}
-          <li data-tags="{{ post.tags | join: ' ' | escape }}">
+          {% comment %}Keep links to headings from the previous archive. A real year heading takes precedence.{% endcomment %}
+          {% assign archive_path = post.url | url_decode %}
+          {% assign legacy_id = page.legacy_sections[archive_path] %}
+          {% if active_years contains legacy_id %}{% assign legacy_id = nil %}{% endif %}
+          <li{% if legacy_id %} id="{{ legacy_id | escape }}"{% endif %} data-tags="{{ post.tags | join: ' ' | escape }}">
             <a class="lab-post-entry" href="{{ post.url | relative_url }}" rel="permalink" aria-labelledby="entry-{{ group.name }}-{{ forloop.index }}">
               <div class="lab-post-copy">
                 <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time>

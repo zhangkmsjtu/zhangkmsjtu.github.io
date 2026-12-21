@@ -110,6 +110,7 @@ collection: portfolio
     <a href="#cohort-2022">2022级</a>
     <a href="#cohort-2021">2021级</a>
     <a href="#cohort-2020">2020级</a>
+    <a href="#other-students">其他同学</a>
     <a href="#group-photos">合影</a>
     <a href="#student-maps">地图</a>
   </nav>
@@ -264,6 +265,15 @@ collection: portfolio
     </div>
   </section>
 
+  <section id="other-students" aria-labelledby="other-students-title">
+    <h2 id="other-students-title">其他同学</h2>
+    <div class="lab-members">
+      <div class="lab-member">
+        <h3>姜毓文</h3>
+      </div>
+    </div>
+  </section>
+
   <section id="group-photos" aria-labelledby="合影">
     <h2 id="合影">合影</h2>
     <h3>2023毕业</h3>
@@ -275,7 +285,7 @@ collection: portfolio
     <div class="lab-album">
       <img class="lab-group" src="/images/students/于曹2024-3.jpeg" alt="202406毕业季合影1" width="1706" height="1280" loading="lazy" decoding="async">
       <img class="lab-group" src="/images/students/于帝伟-曹宇2024.jpeg" alt="202406毕业季合影2" width="1706" height="1279" loading="lazy" decoding="async">
-      <img class="lab-group" src="/images/students/于曹2024.jpeg" alt="20246毕业季合影3" width="1706" height="1280" loading="lazy" decoding="async">
+      <img class="lab-group" src="/images/students/于曹2024.jpeg" alt="202406毕业季合影3" width="1706" height="1280" loading="lazy" decoding="async">
       <img class="lab-group" src="/images/students/2024届.jpeg" alt="202406毕业季合影4" width="1918" height="1280" loading="lazy" decoding="async">
     </div>
     <h3>2025毕业</h3>

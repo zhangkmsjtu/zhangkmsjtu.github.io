@@ -39,32 +39,32 @@ redirect_from:
   </section>
 
   <section class="lab-research" id="research" aria-labelledby="research-heading">
-    <div class="lab-wrap">
+    <div class="lab-wrap" id="research-interests-招生方向">
       <div class="lab-section-head">
-        <h2 id="research-heading">Research interests <span lang="zh-CN">招生方向</span></h2>
+        <h2 id="research-heading">Research Interests <span lang="zh-CN">招生方向</span></h2>
         <a class="lab-link" href="/portfolio/portfolio-experiments/">View experiments <span aria-hidden="true">→</span></a>
       </div>
       <div class="lab-topics">
         <section>
           <div class="lab-topic-name">
             <img src="/assets/images/interference.svg" alt="" width="64" height="64" />
-            <div><h3>Modern optical measurement</h3><p lang="zh-CN">现代光学测量方法</p></div>
+            <div><h3>Modern Optical Measurement Methods</h3><p lang="zh-CN">现代光学测量方法</p></div>
           </div>
           <ul>
             <li>Digital image correlation <span lang="zh-CN">数字图像相关法</span></li>
             <li>Moiré interferometry <span lang="zh-CN">云纹干涉法</span></li>
-            <li>Fringe projection <span lang="zh-CN">条纹投影法</span></li>
+            <li>Projection fringe method <span lang="zh-CN">条纹投影法</span></li>
           </ul>
         </section>
         <section>
           <div class="lab-topic-name">
             <img src="/assets/images/stress-field.svg" alt="" width="64" height="64" />
-            <div><h3>Experimental mechanics</h3><p lang="zh-CN">实验力学、技术与理论</p></div>
+            <div><h3>Experimental Mechanics</h3><p lang="zh-CN">实验力学、技术与理论</p></div>
           </div>
           <ul>
             <li>Residual stress <span lang="zh-CN">残余应力</span></li>
-            <li>3D surface measurement <span lang="zh-CN">三维形貌测量</span></li>
-            <li>Hole-drilling method <span lang="zh-CN">钻孔释放法</span></li>
+            <li>Three-dimensional topography measurement <span lang="zh-CN">三维形貌测量</span></li>
+            <li>Hole drilling method <span lang="zh-CN">钻孔释放法</span></li>
             <li>Finite element method <span lang="zh-CN">有限单元法</span></li>
           </ul>
         </section>
