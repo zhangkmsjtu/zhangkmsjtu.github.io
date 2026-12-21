@@ -94,7 +94,8 @@ collection: portfolio
 .lab-students .lab-map {
   display: block;
   width: 100%;
-  height: clamp(18rem, 55vh, 31rem);
+  height: clamp(23rem, 62vh, 35rem);
+  border-radius: 6px;
   border: 0;
 }
 .lab-students :focus-visible { outline: 3px solid #168784; outline-offset: 3px; }
@@ -298,8 +299,8 @@ collection: portfolio
   <section id="student-maps" aria-labelledby="student-maps-title">
     <h2 id="student-maps-title">学生分布</h2>
     <h3><a href="/birthplacemap/birthplacemap.html">查看学生出生地地图</a></h3>
-    <iframe class="lab-map" title="学生出生地地图" src="/birthplacemap/birthplacemap.html" loading="lazy"></iframe>
+    <iframe class="lab-map" title="学生出生地地图" src="/birthplacemap/birthplacemap.html" height="500"></iframe>
     <h3><a href="/workplacemap/workplacemap.html">查看毕业生工作去向地图</a></h3>
-    <iframe class="lab-map" title="毕业生工作去向地图" src="/workplacemap/workplacemap.html" loading="lazy"></iframe>
+    <iframe class="lab-map" title="毕业生工作去向地图" src="/workplacemap/workplacemap.html" height="500"></iframe>
   </section>
 </div>
