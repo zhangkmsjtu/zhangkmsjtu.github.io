@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="{{ '/assets/css/academicons.min.css' | relative_url }}">
 {% endif %}
 
+{% unless page.mathjax == false %}
 {% if page.mathjax or page.collection == 'posts' or content contains 'math/tex' or content contains '$$' %}
 <script type="text/x-mathjax-config"> MathJax.Hub.Config({ TeX: { equationNumbers: { autoNumber: "all" } } }); </script>
 <script type="text/x-mathjax-config">
@@ -20,3 +21,4 @@
 </script>
 <script src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/latest.js?config=TeX-MML-AM_CHTML' async></script>
 {% endif %}
+{% endunless %}

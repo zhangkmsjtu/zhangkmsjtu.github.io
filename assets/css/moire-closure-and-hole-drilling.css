@@ -1,0 +1,124 @@
+/* Keep the equations and controls local to the moiré article. */
+#moire-note math {
+  font-family: "Cambria Math", "STIX Two Math", math;
+  font-size: 1.08em;
+}
+#moire-note .equation {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: .25em 0;
+  margin: .7em 0;
+  text-align: center;
+}
+#moire-note math[display="block"] {
+  min-width: max-content;
+  font-size: 1.22em;
+  margin: .45em auto;
+}
+#moire-note table {
+  display: table;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  font-size: .94em;
+}
+#moire-note td, #moire-note th {
+  text-align: right;
+  vertical-align: middle;
+  padding: .6em .9em;
+  border-bottom: 1px solid #d9e3e3;
+}
+#moire-note th { background: #e9f3f2; color: #114e50; }
+#moire-note tbody tr:nth-child(even) { background: #f4f8f7; }
+
+#moire-plot[hidden] { display: none; }
+#moire-plot {
+  display: block;
+  width: 100%;
+  margin: 1.6em 0;
+  padding: 22px 25px;
+  border: 1px solid #c9dcd8;
+  border-radius: 5px;
+  background: #f4f9f8;
+  color: #183c48;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.55;
+}
+#moire-plot .line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 5px;
+}
+#moire-plot figcaption { margin: 0; font-size: 18px; font-weight: 650; color: #153b44; }
+#moire-plot button {
+  margin: 0;
+  padding: 3px 0;
+  border: none;
+  background: transparent;
+  color: #006c66;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#moire-plot .inputs, #moire-plot .readouts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 36px;
+  margin: 18px 0 5px;
+}
+#moire-plot label, #moire-plot .readouts span, #moire-plot .note {
+  display: block;
+  margin: 0;
+  font-size: 14px;
+  color: #4d6471;
+}
+#moire-plot output { font-weight: 650; color: #006c66; }
+#moire-plot input[type="range"] {
+  display: block;
+  width: 100%;
+  height: 22px;
+  margin: 8px 0 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: none;
+  appearance: auto;
+  accent-color: #006c66;
+  cursor: pointer;
+}
+#moire-plot svg { display: block; width: 100%; height: auto; overflow: visible; }
+#moire-plot .readouts {
+  grid-template-columns: 1fr 1fr 1.4fr;
+  gap: 15px;
+  margin: 8px 0 11px;
+  padding-top: 14px;
+  border-top: 1px solid #ccdcd9;
+}
+#moire-plot b { font: bold 24px/1.5 Georgia, serif; color: #006c66; }
+#moire-plot #bias { color: #a74822; }
+#moire-plot .note { line-height: 1.7; }
+@media (max-width: 700px) {
+  #moire-note math[display="block"] { font-size: 1.03em; }
+  #moire-note table { font-size: 13px; }
+  #moire-note td, #moire-note th { padding: .45em .3em; }
+  #moire-plot { padding: 14px 11px; }
+  #moire-plot figcaption { font-size: 15px; }
+  #moire-plot .inputs { grid-template-columns: 1fr; gap: 6px; }
+  #moire-plot .readouts { grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+  #moire-plot .readouts div:last-child {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    justify-content: space-between;
+  }
+  #moire-plot b { font-size: 20px; }
+  #moire-plot .readouts span, #moire-plot .note { font-size: 13px; }
+}
+@media print {
+  #moire-plot { break-inside: avoid; }
+  #moire-plot button, #moire-plot input[type="range"] { display: none; }
+}
