@@ -1,0 +1,166 @@
+---
+layout: single
+title: '三方向云纹干涉仪为什么要斜着量一次？'
+permalink: /posts/how-three-direction-moire-works/
+date: 2026-12-25 22:10:00 +0800
+categories: [实验力学, 光学测量]
+tags:
+  - 三方向云纹干涉仪
+  - 光栅应变花
+  - 衍射光学
+  - 剪切变形
+  - 残余应力
+mathjax: false
+excerpt: >-
+  <p>把正方形框推歪，四条边都没变长，怎么量出它变了形？从一条对角线出发，看看三对激光怎样把微小位移变成明暗条纹。</p>
+  <img src="/images/三方向云纹干涉仪.JPG" alt="实验室的面内三方向云纹干涉仪">
+---
+
+<p>用四根等长的木条拼一个正方形框，四角用能转动的铆钉连接。按住底边，把上边轻轻往右推。方框歪了，可你拿尺子沿四条边量一遍，读数一点也没变。</p>
+
+<link rel="stylesheet" href="/assets/css/how-three-direction-moire-works.css">
+<div lang="zh-CN" id="three-moire">
+<p>现在把尺子斜过来，从左下角量到右上角。这条对角线变长了，另一条则变短了。材料里也会发生类似的变形，原本互相垂直的两条线夹角变了，力学上称为<strong>剪切变形</strong>。</p>
+<p>把这个方框缩小到金属试件表面的一小块区域。角点只挪动几千分之一毫米，手里的尺子就很难读出差别。下面这台仪器用光来量。</p>
+
+<figure class="tm-photo">
+  <img src="/images/三方向云纹干涉仪.JPG" alt="光学平台上的三方向云纹干涉仪，左侧为镜架和工作台，右下方为相机" width="646" height="424">
+  <figcaption>实验室的面内三方向云纹干涉仪。右下角的相机记录光的明暗变化。<a href="/portfolio/portfolio-experiments/">查看实验室照片与条纹录像</a></figcaption>
+</figure>
+
+<h2>一束激光，怎么变成三把尺子？</h2>
+<p>先在试件表面复制一层极细的平行线，叫作<strong>光栅</strong>。它紧贴材料，材料动，栅线就跟着动。竖直的栅线左右挪动时，光会给出明显的信号。沿着栅线本身滑动时，理想的平行线图案看起来却没有变化。于是，竖着的栅线恰好适合量水平方向的位移。</p>
+<p>要在同一小块表面量三个方向，可以把三组不同朝向的栅线叠在一起，做成<a href="https://patents.google.com/patent/CN1737612A/zh">光栅应变花</a>。在本文讨论的布置里，三把尺子分别指向水平、竖直和斜向 45°。它们都贴着试件表面，第三把尺子也在这个平面里，三路面内读数不能直接告诉我们表面向外鼓起了多高。</p>
+<p>上海交通大学陈巨兵等人公开的<a href="https://patents.google.com/patent/CN1740738A/zh">一种三方向光路</a>用了六束光。激光经过扩束、准直和反射，分成三对，从不同方位照向同一片区域。只看其中一对，就能明白条纹从哪里来。</p>
+
+
+<figure class="tm-optics">
+  <div class="tm-views">
+    <svg viewBox="0 0 360 276" role="img" aria-label="面对试件看，青色水平、蓝色竖直、橙色斜向的三对光束都落在中心测区">
+      <defs>
+        <g id="tm-pair">
+          <path d="M-98 0H-20M98 0H20" stroke="currentColor" stroke-width="3.5"/>
+          <path d="M-12 0l-15 -7v14zM12 0l15 -7v14z" fill="currentColor"/>
+          <circle cx="-100" r="5" fill="currentColor"/><circle cx="100" r="5" fill="currentColor"/>
+        </g>
+      </defs>
+      <text x="180" y="26" class="tm-label">面对试件看</text>
+      <g transform="translate(180 153)">
+        <circle r="99" fill="#fff" stroke="#c1d5d7" stroke-width="1.5" stroke-dasharray="4 5"/>
+        <use href="#tm-pair" color="#006b62"/>
+        <use href="#tm-pair" color="#355ca5" transform="rotate(90)"/>
+        <use href="#tm-pair" color="#b7481d" transform="rotate(-45)"/>
+        <circle r="9" fill="#1b304c" stroke="white" stroke-width="2"/>
+      </g>
+      <text x="310" y="159" fill="#006b62">水平</text>
+      <text x="216" y="58" fill="#355ca5">竖直</text>
+      <text x="281" y="88" fill="#aa4018">45°</text>
+    </svg>
+    <svg viewBox="0 0 360 276" role="img" aria-label="从侧面看，一对对称入射的光在光栅上衍射，分别取出正负一级，沿同一方向到达相机">
+      <defs>
+        <pattern id="tm-ruling" width="9" height="10" patternUnits="userSpaceOnUse">
+          <path d="M0 0V10" stroke="#315569" stroke-width="4"/>
+        </pattern>
+      </defs>
+      <text x="180" y="26" class="tm-label">从侧面看其中一对</text>
+      <rect x="144" y="46" width="72" height="34" rx="5" fill="#223a56"/>
+      <text x="180" y="69" fill="white">相机</text>
+      <path d="M161 80h38l-5 9h-28z" fill="#526e81"/>
+      <path d="M43 93L180 218L317 93" fill="none" stroke="#00766e" stroke-width="3.8" stroke-linecap="round"/>
+      <g fill="#00766e"><path d="M0 0l-18 -7v14z" transform="translate(117 161) rotate(42)"/><path d="M0 0l-18 -7v14z" transform="translate(243 161) rotate(138)"/></g>
+      <text x="62" y="79" fill="#006b62">入射光</text>
+      <text x="298" y="79" fill="#006b62">入射光</text>
+      <path d="M180 218V100" stroke="#b7481d" stroke-width="4"/>
+      <path d="M180 94l-7 17h14z" fill="#b7481d"/>
+      <text x="193" y="127" text-anchor="start" fill="#a43c19">衍射光</text>
+      <rect x="34" y="218" width="292" height="18" rx="2" fill="#c7d9df"/>
+      <rect x="34" y="216" width="292" height="8" fill="url(#tm-ruling)"/>
+      <text x="180" y="260">带光栅的试件</text>
+    </svg>
+  </div>
+  <figcaption>光路原理示意。第一幅图用颜色区分三对光束。第二幅图把沿同一路径出射的两束光画成一条橙线。颜色仅用于标记光路。</figcaption>
+</figure>
+
+<p>光照到密密的栅线上，会分成几束，沿不同方向离开表面，这叫<strong>衍射</strong>。调好入射角，就可以让左边来的一束光和右边来的一束光，各取一个衍射分量，沿同一方向进入相机。光学上把这两个分量称为正一级和负一级衍射光。</p>
+<p>两列光波叠在一起，波峰遇上波峰就亮，波峰遇上波谷就暗。光栅一动，两列光波的波峰会相对错开。表面不同地方挪动的距离不同，相机里就可能出现一道道明暗相间的条纹，这就是我们要读的<strong>云纹</strong>。</p>
+
+<h2>从一条亮纹到下一条，金属挪了多少？</h2>
+<p>举个<a href="https://doi.org/10.3390/s21144894">常用的光栅例子</a>。每毫米排 1200 条栅线，相邻两条线相距约 0.833 微米。光栅沿垂直于栅线的方向移动时，正、负一级衍射光的相位朝相反方向变化。一边前进半个周期，另一边后退半个周期，两者就相差了整整一个周期。</p>
+<p>所以，光栅只要移动半个栅距，画面中的一个点就能经历一次<strong>亮、暗、再亮</strong>。半个栅距约为 <strong>0.417 微米</strong>，也就是 417 纳米。这是示例光栅的位移换算值。照片中仪器的实际栅距和测量精度需要另查标定记录。</p>
+
+<details class="tm-records">
+  <summary>点开看看实验室的三段条纹动图</summary>
+  <div class="tm-clips">
+    <img src="/images/x.gif" alt="圆形视场中一组向右上方倾斜的明暗条纹" loading="lazy" width="182" height="179">
+    <img src="/images/xy.gif" alt="圆形视场中接近竖直的明暗条纹" loading="lazy" width="183" height="180">
+    <img src="/images/y.gif" alt="圆形视场中一组向右下方倾斜的明暗条纹" loading="lazy" width="180" height="181">
+  </div>
+  <p>试着盯住圆心，看它怎样从亮变暗。三段动图取自实验室的公开展示，分别播放，不能按帧对齐计算位移。收起即可停止观看。</p>
+</details>
+
+<h2>试一试，为什么横着量也会看见条纹？</h2>
+<p>想象试件表面画着一个边长 10 毫米的小正方形。固定底边，让上边向右错开 2.50 微米，中间各层越靠上，向右移动得越多。这种变形叫<strong>简单剪切</strong>。先猜猜看，水平、斜向和竖直三幅图，哪一幅里的条纹最多？</p>
+
+<figure id="tm-experiment" hidden aria-label="用三对光束观察正方形试件的面内运动">
+  <div class="tm-controls">
+    <div class="tm-mode" role="group" aria-label="选择运动方式">
+      <button type="button" data-mode="shear" aria-pressed="true">上边错动</button>
+      <button type="button" data-mode="shift" aria-pressed="false">整体平移</button>
+    </div>
+    <button type="button" class="tm-reset">恢复算例</button>
+  </div>
+  <div class="tm-stage">
+    <div>
+      <svg viewBox="0 0 350 220" role="img" aria-label="虚线是初始正方形，实线是移动后的轮廓，橙色线为对角线 AB">
+        <rect x="99" y="34" width="152" height="152" fill="white" stroke="#78929f" stroke-width="2" stroke-dasharray="5 5"/>
+        <g id="tm-deform">
+          <rect x="99" y="34" width="152" height="152" fill="#008c80" fill-opacity=".09"/>
+          <path d="M137 34v152M175 34v152M213 34v152M99 72h152M99 110h152M99 148h152" fill="none" stroke="#8dbfb9" stroke-width="1.3"/>
+          <rect x="99" y="34" width="152" height="152" fill="none" stroke="#006b62" stroke-width="2.8"/>
+          <path d="M99 186 251 34" stroke="#b7481d" stroke-width="3.5"/>
+        </g>
+        <g id="tm-point-a"><circle cx="99" cy="186" r="5" fill="#b7481d"/><text x="86" y="207">A</text></g>
+        <g id="tm-point-b"><circle cx="251" cy="34" r="5" fill="#b7481d"/><text x="264" y="25">B</text></g>
+      </svg>
+      <p class="tm-zoom">轮廓的横向位移放大了 800 倍</p>
+    </div>
+    <div class="tm-slider">
+      <label for="tm-dx">上边的水平位移</label>
+      <output id="tm-move" for="tm-dx"></output>
+      <input type="range" id="tm-dx" min="-5" max="5" value="2.5" step="0.05" aria-label="上边的水平位移，单位为微米">
+      <div class="tm-ends"><span>左移 5 μm</span><span>0</span><span>右移 5 μm</span></div>
+      <p id="tm-answer" aria-live="polite" aria-atomic="true"></p>
+    </div>
+  </div>
+  <div class="tm-readings">
+    <p>从图的下边到上边，相差多少个明暗周期？</p>
+    <div class="tm-maps">
+      <div><strong>0° 水平</strong><canvas width="480" height="360" aria-label="水平位移对应的模拟云纹"></canvas><span></span></div>
+      <div><strong>45° 斜向</strong><canvas width="480" height="360" aria-label="斜向位移对应的模拟云纹"></canvas><span></span></div>
+      <div><strong>90° 竖直</strong><canvas width="480" height="360" aria-label="竖直位移对应的模拟云纹"></canvas><span></span></div>
+    </div>
+  </div>
+  <figcaption>理想光路模拟。光栅每毫米 1200 线，初始画面全亮。图中各处的亮度由实际设定的微小位移计算，只有上方轮廓放大了变形。对角线的伸缩按小变形近似计算。</figcaption>
+</figure>
+
+<p>在上边向右错动 2.50 微米的例子里，答案是水平这一路。沿着图从下往上看，最上端比最下端多向右移了 2.50 微米，恰好跨过 <strong>6 个完整周期</strong>。竖直方向上没有点向上或向下移动，所以竖直这一路亮度均匀。</p>
+<p>这儿有个看似矛盾的地方。水平图里条纹最多，为什么正方形的横边一点没变长？</p>
+<p>换个方向读图就明白了。<strong>从下往上看</strong>，每一层向右移动的距离都不一样。<strong>沿同一条横边看</strong>，左端和右端却向右移动了同样的距离。整条横边一起走，长度自然不变。</p>
+<p>试着切到“整体平移”。所有点向右移动相同的距离，整幅图的亮度可以一起变，却没有疏密相间的条纹。点“恢复算例”，再看橙色对角线 AB。右上角 B 向右移动了 2.50 微米，其中沿原对角线方向的分量约为 1.77 微米，左下角 A 没动。这条原长约 14.14 毫米的对角线因此伸长了约 1.77 微米，相当于每米伸长 125 微米，也就是 <strong>125 微应变</strong>。</p>
+
+<h2>有了水平和竖直两幅图，为什么还要量 45°？</h2>
+<p>如果已经知道每个点向右和向上各走了多少，当然也能算出它沿对角线走了多少。第三路光的价值，在于它让我们<strong>沿斜向再独立量一遍</strong>。用前两路算出 1.77 微米，再与斜向光路实测的结果对照，便有了一次交叉检查的机会。</p>
+<p>回到开头的木框。两条邻边各自伸长多少，再加上对角线伸长多少，就能推算夹角改变了多少。在小变形条件下，三个方向的伸缩量可以用来求面内的剪切变形。这也是<a href="https://pubs.cstam.org.cn/data/article/jem/preview/pdf/sylx200501012.pdf">光栅应变花用于实验应力分析</a>的一个好处。</p>
+
+<h2>只拍一张照片，能知道往哪边动吗？</h2>
+<p>把上边的错动从向右 2.50 微米换成向左 2.50 微米。橙色对角线由伸长变成缩短，在这个从亮纹开始的理想例子里，左移和右移得到的两组三幅图却一一相同。</p>
+<p>原因和看钟有点像。只看分针指在 12，分不清它刚走完一圈还是两圈。明暗图还多一层困难，同一种灰度既可能出现在变亮的途中，也可能出现在变暗的途中。</p>
+<p>实验中可以让其中一束光的波峰按已知步子移动，连续拍几张照片。追踪同一个像素在这几步里怎样变亮、变暗，就能判断它在一个周期里走到了哪里。这叫<a href="https://doi.org/10.1364/AO.54.004989">相移法</a>。要数清跨过了几个整周期，还要结合参考图和相邻位置或连续时刻的信息，把一圈圈的相位接起来。</p>
+
+<h2>给金属钻个小孔，为什么也用得上它？</h2>
+<p>一块金属即使没有受到外力，内部也可能有些地方互相拉着，有些地方互相挤着。钻掉一小部分材料，孔边原本的平衡被打破，周围的点会挪动一点。三方向云纹干涉仪恰好能把这一圈细微的移动记录下来。</p>
+<p>在课题组的<a href="https://doi.org/10.1080/09500340.2018.1506519">三方向云纹干涉与增量钻孔研究</a>中，研究人员逐步加深小孔，分析孔周三个方向的条纹变化，再借助有限元标定，把测得的变形换算成钻孔前的应力。</p>
+<p>下次再看一张云纹图，可以先问两个问题。光路量的是哪个方向的位移？沿着哪条线比较两个点，才能知道它们之间伸长了多少？分清这两个方向，就能解释为什么在满是条纹的位移图里，一条横边可以完全没有伸长。</p>
+<p class="tm-more">想继续看推导，可以读<a href="/posts/moire-closure-and-hole-drilling/">三方向云纹干涉的相位闭合与钻孔残余应力反演偏差</a>，看看三把尺子什么时候会一起读错。</p>
+</div>
+<script defer src="/assets/js/how-three-direction-moire-works.js"></script>
