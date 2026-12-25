@@ -1,0 +1,133 @@
+/* Scoped to the curved-shell residual stress article. */
+#rs-note math {
+  font-family: "Cambria Math", "STIX Two Math", math;
+  font-size: 1.08em;
+}
+#rs-note .rs-formula {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: .2em 0;
+  margin: .45em 0;
+}
+#rs-note math[display="block"] {
+  min-width: max-content;
+  margin: .55em auto;
+  font-size: 1.2em;
+}
+#rs-note table {
+  display: table;
+  width: 100%;
+  font-size: .96em;
+  font-variant-numeric: tabular-nums;
+}
+#rs-note th, #rs-note td {
+  padding: .6em .8em;
+  border-bottom: 1px solid #d3e3e3;
+  vertical-align: middle;
+}
+#rs-note th { color: #173e50; background: #e9f3f2; }
+#rs-note th:not(:first-child), #rs-note td:not(:first-child) { text-align: right; }
+#rs-note li { margin-bottom: .85em; }
+#rs-note .survey-method {
+  margin: 2em 0 1em;
+  padding: .95em 0;
+  border-block: 1px solid #cfdfdf;
+  font-size: .92em;
+}
+#rs-note summary { color: #006660; cursor: pointer; font-weight: 600; }
+#rs-note details p { margin: .8em 0 0; }
+#rs-release {
+  display: block;
+  width: 100%;
+  max-width: 800px;
+  margin: 1.65em auto;
+  color: #1d394d;
+  background: #f8fbfa;
+  border: 1px solid #c9dcdb;
+  border-radius: 5px;
+  overflow: hidden;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+#rs-release [hidden] { display: none; }
+#rs-release .rs-chart { position: relative; width: 100%; }
+#rs-release img, #rs-release svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 0;
+}
+#rs-release svg.rs-cursor {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  pointer-events: none;
+}
+#rs-release .rs-controls {
+  padding: 18px 26px 12px;
+  border-top: 1px solid #d7e3e2;
+  background: #f0f7f6;
+}
+#rs-release .rs-row { display: flex; justify-content: space-between; align-items: center; }
+#rs-release label { margin: 0; font-weight: 500; font-size: 16px; }
+#rs-release output { display: inline; color: #006660; font-weight: 650; }
+#rs-release button {
+  margin: 0;
+  padding: 5px 1px;
+  border: 0;
+  background: transparent;
+  color: #006660;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  cursor: pointer;
+}
+#rs-release input[type="range"] {
+  appearance: auto;
+  display: block;
+  width: 100%;
+  height: 24px;
+  margin: 8px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  cursor: pointer;
+  accent-color: #006c67;
+}
+#rs-release .rs-ticks { font-size: 13px; color: #506875; }
+#rs-release .rs-results {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 15px;
+  padding-top: 12px;
+  border-top: 1px solid #cbdedc;
+  font-size: 15px;
+}
+#rs-release b { display: block; font-size: 1.5em; color: #006660; }
+#rs-release #rs-b { color: #a73b1c; }
+#rs-release #rs-sign { margin: .35em 0 0; font-size: .91em; }
+#rs-release figcaption {
+  display: block;
+  padding: 13px 26px;
+  margin: 0;
+  font-size: 14px;
+  color: #455f70;
+  line-height: 1.7;
+}
+@media (max-width: 660px) {
+  #rs-note table { font-size: 13px; }
+  #rs-note td, #rs-note th { padding: .55em .25em; }
+  #rs-note math[display="block"] { font-size: 1em; }
+  #rs-release label { font-size: 14px; }
+  #rs-release .rs-controls, #rs-release figcaption { padding: 12px; }
+  #rs-release .rs-results { gap: 6px; font-size: 13px; }
+  #rs-release .rs-ticks { font-size: 12px; }
+  #rs-release b { font-size: 1.34em; }
+}
+@media print {
+  #rs-release { break-inside: avoid; }
+  #rs-release input[type="range"], #rs-release button, #rs-release .rs-ticks { display: none; }
+}

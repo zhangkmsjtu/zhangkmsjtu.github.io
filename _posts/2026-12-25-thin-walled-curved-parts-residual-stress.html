@@ -1,0 +1,115 @@
+---
+layout: single
+title: '薄壁曲面构件的残余应力，测哪里、测多深？'
+permalink: /posts/thin-walled-curved-parts-residual-stress/
+date: 2026-12-25
+categories: [实验力学, 光学测量]
+tags:
+  - 残余应力
+  - 薄壁曲面构件
+  - 钻孔释放法
+  - X射线衍射
+  - 加工变形
+mathjax: false
+excerpt: >-
+  <p>环焊管的内外壁应力可能反号，喷丸叶片的压应力峰值藏在表面以下。如何从工程问题确定测量位置和深度？用一个可调节去除厚度的算例，检验两面读数能否预测弯曲方向。</p>
+  <img src="/images/posts/thin-walled-curved-parts-residual-stress.svg" alt="表面应力相同的两条厚度分布曲线">
+---
+
+<p>两条厚 2 mm 的试样，内外两面测得的残余应力都是 −60 MPa。从外侧各去掉 0.50 mm，松开夹具，它们会向同一个方向弯吗？</p>
+
+<link rel="stylesheet" href="/assets/css/thin-walled-curved-parts-residual-stress.css">
+<div id="rs-note" lang="zh-CN">
+<p>下文给出一个可以复算的反例。先看三项真实的工程测量。它们分别关系到焊缝内壁的开裂风险、叶片喷丸的强化效果，以及大型环件加工后的形状精度。三个问题都可以写成“测一下残余应力”，但交付同一张外表面应力云图，三项判断都会缺少关键数据。</p>
+<h2 id="环焊管喷丸叶片和薄壁环件各缺哪一条数据">环焊管、喷丸叶片和薄壁环件，各缺哪一条数据？</h2>
+<h3 id="环焊管要分清哪一面哪个方向哪一段焊缝">环焊管要分清哪一面、哪个方向、哪一段焊缝</h3>
+<p>Hosseinzadeh 等研究了壁厚 9 mm 的 316L 不锈钢环焊管，用轮廓法和中子衍射测量焊后残余应力。在五道、低热输入试件的稳定焊接区，轴向残余应力沿壁厚发生了反号。近内壁的拉应力最高约为 +200 MPa，近外壁的压应力最低约为 −230 MPa。这是<a href="https://doi.org/10.1016/j.ijpvp.2023.105016">论文图 14c 及相应分析</a>给出的分布范围，两个极值不应当作同一条法线上成对的表面读数。</p>
+<p>还有一个容易在布点时丢掉的细节。包含末道收弧位置的半管上，不同周向位置的轴向应力剖面差别明显。把焊缝按周向平均，恰好可能抹去收弧区的局部特征。</p>
+<p>如果要评估从内壁起始、沿环向延伸的表面裂纹，先要知道垂直于潜在裂纹面的轴向正应力。测量图上应标出焊道起止位置，分别给出收弧区和稳定段从内壁向外的轴向应力剖面。只有外壁数据时，内壁应力的符号都可能判断错。</p>
+<h3 id="喷丸叶片要分清表面值峰值和强化层深度">喷丸叶片要分清表面值、峰值和强化层深度</h3>
+<p>张彩珍等用 X 射线衍射研究了<a href="https://www.surface-techj.com/EN/10.16490/j.cnki.issn.1001-3660.2016.04.035">航空发动机钛合金叶片的喷丸残余应力</a>。在他们报告的深度剖面上，风扇叶片和压气机叶片的表面值都约为 −610 MPa，往材料内部走十几微米，两条曲线就有了差别。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">测量对象</th>
+<th style="text-align: right;">压应力峰值所在深度</th>
+<th style="text-align: right;">峰值应力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">风扇叶片</td>
+<td style="text-align: right;">11 μm</td>
+<td style="text-align: right;">−739 MPa</td>
+</tr>
+<tr>
+<td style="text-align: left;">压气机叶片</td>
+<td style="text-align: right;">13 μm</td>
+<td style="text-align: right;">−683 MPa</td>
+</tr>
+</tbody>
+</table>
+<p>这里的深度从受喷表面算起。论文还给出了叶面多点统计值，它回答的是面内均匀性问题，不能替代某处的深度剖面。</p>
+<p>如果要复核一道喷丸工艺，至少应把表面应力、最大压应力及其位置、压应力层深度分别列出。<strong>峰值深度与压应力层深度是两个量。</strong> 后者还需要约定判据，例如从表面向内首次由压转拉的零交叉深度。测到最后一层仍为压应力，就报告已覆盖的深度和未观察到零交叉的事实。11 μm 和 13 μm 是这两种试样的结果，不能直接写进另一种叶片的验收指标。</p>
+<h3 id="薄壁环件要把应力和工序对上">薄壁环件要把应力和工序对上</h3>
+<p>在一项<a href="https://doi.org/10.3390/jmmp10120530">大型 7050-T7451 铝合金薄壁环件研究</a>中，热处理、粗加工、半精加工和精加工后，X 射线衍射测得的表面残余应力平均值依次约为 <strong>−192.5、−0.5、−67.5 和 −93 MPa</strong>。</p>
+<p>粗加工后接近零的读数很容易让人误以为毛坯内的应力已经释放完了。实际上，刀具每走过一层，测到的就是一层新暴露的材料。该研究的 X 射线有效探测深度约为 10 至 30 μm。由这个范围内的平均值，推不出余下截面里还有多大的弯矩。</p>
+<p>如果任务是预报下一刀切完后的失圆量，建议把每次测量放回同一个零件坐标系。记录周向角、轴向位置、当地壁厚、从哪一侧去掉了多少材料，以及此时夹具是否已经松开。在同一批周向截面上保留加工前后和松夹前后的形貌，才能检验应力反演结果对变形究竟有多少预测能力。</p>
+<h2 id="为什么内外两面的读数还不够">为什么内外两面的读数还不够</h2>
+<p>回到开头的问题。把曲面上沿一个切向的局部材料理想化为一根自由窄条，设壁厚远小于当地曲率半径，暂时忽略初始曲率和相邻材料的约束。取单位宽度、单轴线弹性、平截面和小变形假设。令壁厚 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">t=2</annotation></semantics></math> mm，弹性模量 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mn>70</mn><mspace width="0.167em"></mspace><mn>000</mn></mrow><annotation encoding="application/x-tex">E=70\,000</annotation></semantics></math> MPa，厚度坐标 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> 从原中面指向外表面，记 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ξ</mi><mo>=</mo><mn>2</mn><mi>z</mi><mi>/</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\xi=2z/t</annotation></semantics></math>。拉应力为正，压应力为负。</p>
+<p>构造两种沿厚度分布的切向残余应力，以 MPa 为单位。</p>
+<p><div class="rs-formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>A</mi></msub><mo>=</mo><mn>30</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>3</mn><msup><mi>ξ</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sigma_A=30(1-3\xi^2)</annotation></semantics></math></div></p>
+<p><div class="rs-formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>B</mi></msub><mo>=</mo><msub><mi>σ</mi><mi>A</mi></msub><mo>−</mo><mn>90</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>ξ</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>5</mn><msup><mi>ξ</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sigma_B=\sigma_A-90(1-\xi^2)(1-5\xi^2)</annotation></semantics></math></div></p>
+<p>在内外表面，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ξ</mi><mo>=</mo><mi>±</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">\xi=\pm1</annotation></semantics></math>，附加项为零。两条曲线都关于中面对称，沿厚度的积分也都等于零。因此，两种分布的初始轴力和弯矩都为零。可是从外表面向内只走 0.30 mm，A 的应力已是 −14.1 MPa，B 却是 +52.5 MPa。</p>
+<figure id="rs-release" aria-label="去除厚度与自由窄条曲率增量的计算">
+  <div class="rs-chart">
+    <img src="/images/posts/thin-walled-curved-parts-residual-stress.svg" width="800" height="444" alt="两种初始应力剖面在内外表面均为 −60 MPa，A 的中面应力为 +30 MPa，B 的中面应力为 −60 MPa。">
+    <svg aria-hidden="true" viewBox="0 0 800 444" preserveAspectRatio="none" class="rs-cursor" hidden>
+      <rect x="88" y="88" height="252" width="167.5" fill="#697e92" opacity=".16"/>
+      <path d="M0 78V349" transform="translate(255.5 0)" stroke="#28495b" stroke-width="2.8"/>
+      <circle r="8" fill="#00716d" stroke="#fff" stroke-width="3"/>
+      <circle r="8" fill="#b04622" stroke="#fff" stroke-width="3"/>
+    </svg>
+  </div>
+  <div class="rs-controls" hidden>
+    <div class="rs-row"><label for="rs-depth">从外侧去掉 <output id="rs-mm" for="rs-depth">0.50 mm</output></label><button type="button" id="rs-restart">恢复算例</button></div>
+    <input type="range" id="rs-depth" min="0" max="100" step="1" value="50" aria-describedby="rs-caption">
+    <div class="rs-row rs-ticks"><span>0 mm</span><span>0.50 mm</span><span>1.00 mm</span></div>
+    <div class="rs-results" aria-live="polite" aria-atomic="true">
+      <div>A 的曲率增量<b id="rs-a">−0.643 m⁻¹</b></div>
+      <div>B 的曲率增量<b id="rs-b">+0.643 m⁻¹</b></div>
+    </div>
+    <p id="rs-sign"></p>
+  </div>
+  <figcaption id="rs-caption">图 1　两条曲线表示去材前的初始应力。<span hidden>灰色区为去除层，竖线标出切到的位置。试着在 0.10 和 0.50 mm 之间移动滑块，观察曲率增量的符号。</span></figcaption>
+</figure>
+<p>从外侧去掉厚度 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>，假定切削不引入新应力。剩余截面的中面移到了 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>−</mi><mi>h</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">z=-h/2</annotation></semantics></math>。在允许窄条自由变形之前，原应力在剩余截面上对<strong>新中面</strong>的单位宽度弯矩为</p>
+<p><div class="rs-formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mo>∫</mo><mrow><mi>−</mi><mi>t</mi><mi>/</mi><mn>2</mn></mrow><mrow><mspace width="0.167em"></mspace><mi>t</mi><mi>/</mi><mn>2</mn><mo>−</mo><mi>h</mi></mrow></msubsup><mspace width="-0.167em"></mspace><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo>+</mo><mi>h</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>z</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">M(h)=\int_{-t/2}^{\,t/2-h}\!\sigma(z)(z+h/2)\,dz.</annotation></semantics></math></div></p>
+<p>令轴向应变增量为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>ε</mi><mo>=</mo><msub><mi>ε</mi><mn>0</mn></msub><mo>+</mo><mi mathvariant="normal">Δ</mi><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo>+</mo><mi>h</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Delta\varepsilon=\varepsilon_0+\Delta\kappa(z+h/2)</annotation></semantics></math>，正的曲率增量表示靠外一侧的轴向应变增量较大。自由松弛时，均匀应变项平衡剩余轴力，弯曲项平衡剩余弯矩，得到</p>
+<p><div class="rs-formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>κ</mi><mo>=</mo><mi>−</mi><mfrac><mrow><mn>12</mn><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>h</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>3</mn></msup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\Delta\kappa=-\frac{12M(h)}{E(t-h)^3}.</annotation></semantics></math></div></p>
+<p>取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>0.50</mn></mrow><annotation encoding="application/x-tex">h=0.50</annotation></semantics></math> mm，A 和 B 在松弛前的单位宽度弯矩分别为 +12.656 和 −12.656 N·mm/mm。松弛后，曲率增量分别为 <strong>−0.643 和 +0.643 m⁻¹</strong>，方向恰好相反。此时自由窄条的合力、合矩已经重新平衡。</p>
+<p>这个反例把测量需求说得更具体了。如果只能再补一个测量深度，应该选在哪里？对这两个假设，距外表面 0.30 mm 处比重复测量表面更有区分力。实际布点还应把两条曲线分别按仪器的深度响应做加权平均，再把预测读数之差与测量不确定度比较。</p>
+<p>上述数值仅用于说明表面信息的局限。完整环件还受到周向连续性、实际曲率、变壁厚和装夹的约束。<a href="https://doi.org/10.3390/ma13061445">分层去除法的实验研究</a>也讨论了毛坯初始几何和加工引入应力的影响。用这里的自由窄条曲率直接换算整环圆度，会遗漏这些条件。</p>
+<h2 id="曲率和壁厚分别改变了什么">曲率和壁厚分别改变了什么</h2>
+<p><strong>曲率会改变光束覆盖范围内的测量方向。</strong> 圆柱面上，若照射足迹沿圆周覆盖的弧长为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>，当地半径为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>，足迹两端的法线夹角就是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mi>/</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">w/R</annotation></semantics></math> 弧度。相同的光斑移到叶片前缘和叶身，覆盖的法线范围可能很不一样。<a href="https://doi.org/10.2472/jsms.66.488">Oguri 等的圆柱面 X 射线试验</a>发现，光束尺寸相对于圆棒直径增大时，测得的应力绝对值趋于偏小，环向尤其明显。对双曲率叶片，应按实际测量方向记录足迹和局部曲率，并在代表性位置改变光斑尺寸复测，检查结果是否稳定。</p>
+<p><strong>壁厚和背面支撑会改变钻孔后的释放响应。</strong> 课题组<a href="https://doi.org/10.1080/02670836.2016.1157283">2016 年的研究</a>将不同板厚的有限元分析与 1 mm 铝板上的三方向云纹干涉增量钻孔实验结合。研究中，厚度与标定系数不匹配时，应力结果的偏差可超过 10%。<a href="https://doi.org/10.3390/met14010086">2024 年的后续分析</a>进一步比较了背面自由和支撑条件下的标定系数。由此可见，“在背面垫一块板，避免试样动起来”本身就是对标定边界条件的改变。</p>
+<p><a href="https://store.astm.org/e0837-25e01.html">ASTM E837-25e1</a>给出的应变花钻孔法适用于各向同性线弹性材料的近表面面内应力测量，要求孔径范围内的应力没有显著变化，深处应力的测量灵敏度会迅速下降。若孔跨过焊趾附近的陡峭梯度，或薄壁背面紧贴工装，首先要检查测量假设和标定模型。增量步数多，并不能证明每一步都分辨出了一层独立的应力。</p>
+<p><strong>光学全场测量也受反演模型限制。</strong> <a href="https://doi.org/10.1016/j.optlaseng.2006.08.011">Balalov 等在圆柱壳上结合钻孔与反射全息干涉</a>，其薄壳简化模型采用纯膜应力假设。如果关心的是厚度方向的不对称分布，就应在模型中引入相应的弯曲响应，检验观测量能否区分两者。这与<a href="/posts/moire-closure-and-hole-drilling/">上一篇关于三方向相位闭合的讨论</a>相通。不同观测彼此吻合，仍有可能共同遗漏影响判断的应力分布。</p>
+<h2 id="一份能用于决策的测量委托">一份能用于决策的测量委托</h2>
+<p>以薄壁机匣精加工为例，设下一道工序准备从外侧再去掉 0.50 mm，关心松夹后某截面的圆度变化。可以将委托分成三项交付。</p>
+<ol type="1">
+<li><strong>留下可复测的位置和状态。</strong> 在测量图上标明角度零点、轴向截面、内外侧和局部切向。同步记录壁厚、曲率、剩余加工余量、夹紧方式及温度。应力与形貌数据使用同一套坐标基准。</li>
+<li><strong>说明哪些深度有数据约束。</strong> 成品不允许留孔时，在本体布置可达表面的无损测点。若需要验证内部剖面，可在同材料、同曲率和同工艺的见证件上补做增量钻孔或切割验证。给出探测体积、分层间距、标定条件和不确定度，单独标明靠模型外推的区域。见证件与本体的差异也要评估。</li>
+<li><strong>留一次独立的松夹试验。</strong> 先用反演应力场、真实几何和装夹条件预测下一工序的变形，再用未参与拟合的截面检验。除圆度误差外，还应比较周向径向位移曲线和峰值方位。两条形貌曲线即使峰谷差相同，最大变形也可能出现在不同位置。</li>
+</ol>
+<p>这里有一个值得做的实验。对同一组曲面试件，先只使用外表面应力，再加入内表面数据，最后加入局部深度剖面。三次反演都用同一套有限元模型，保留同一组松夹形貌做独立检验。若增加某一层测量后，预测才从弯错方向变为弯对方向，这一层数据的工程价值就能直接看出来。</p>
+<details class="survey-method">
+<summary>
+资料范围与算例说明
+</summary>
+<p>
+检索截至 2026 年 12 月 25 日。本文借助 AI 辅助检索中英文公开论文和标准范围说明，围绕薄壁环焊管、喷丸叶片、环件加工、曲面衍射测量及钻孔标定筛选原始研究。文中链接对应各项资料，案例只说明相应试件和工艺下的测量需求。两条应力曲线为构造的解析反例，用截面积分复核了 101 种去除厚度下的结果，不属于实验室实测数据。
+</p>
+</details>
+</div>
+<script defer src="/assets/js/thin-walled-curved-parts-residual-stress.js"></script>
