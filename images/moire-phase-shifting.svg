@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="phase-title phase-desc">
+  <title id="phase-title">测点 P 的四步相移灰度曲线</title>
+  <desc id="phase-desc">附加相移由零增加到二百七十度。右移组的灰度为 128、28、128、228，左移组为 128、228、128、28。</desc>
+  <defs>
+    <path id="wave" d="M80 184
+      C108 206.51 136 228.89 164 244.81
+      S220 270 248 270
+      S304 260.73 332 244.81
+      S388 206.51 416 184
+      S472 139.11 500 123.19
+      S556 98 584 98"/>
+    <circle id="circle" r="8" fill="#fff" stroke="#006b62" stroke-width="4"/>
+    <path id="diamond" d="M0 -7 7 0 0 7 -7 0Z" fill="#b44619"/>
+  </defs>
+  <rect x="1" y="1" width="638" height="358" rx="8" fill="#f5f9f9" stroke="#cadfdb" stroke-width="2"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="22" fill="#213e51">
+    <text x="26" y="47" font-weight="bold">P 点灰度</text>
+    <path d="M241 39h54" stroke="#006b62" stroke-width="4"/>
+    <use href="#circle" x="268" y="39"/>
+    <text x="306" y="47">向右移</text>
+    <path d="M444 39h54" stroke="#b44619" stroke-dasharray="8 5" stroke-width="4"/>
+    <use href="#diamond" x="471" y="39"/>
+    <text x="509" y="47">向左移</text>
+    <g stroke="#c8dbdb" stroke-width="1.5" fill="none">
+      <path d="M80 98H584M80 184H584M80 270H584"/>
+      <path d="M80 75V290M248 75V290M416 75V290M584 75V290" stroke-dasharray="5 5"/>
+    </g>
+    <g text-anchor="end">
+      <text x="60" y="106">228</text>
+      <text x="60" y="192">128</text>
+      <text x="60" y="278">28</text>
+    </g>
+    <g text-anchor="middle">
+      <text x="80" y="327">0°</text>
+      <text x="248" y="327">90°</text>
+      <text x="416" y="327">180°</text>
+      <text x="584" y="327">270°</text>
+    </g>
+  </g>
+  <g fill="none" stroke-width="4.5">
+    <use href="#wave" stroke="#006b62"/>
+    <use href="#wave" stroke="#b44619" transform="translate(0 368) scale(1 -1)" stroke-dasharray="11 7"/>
+  </g>
+  <use href="#circle" x="80" y="184"/>
+  <use href="#circle" x="248" y="270"/>
+  <use href="#circle" x="416" y="184"/>
+  <use href="#circle" x="584" y="98"/>
+  <use href="#diamond" x="80" y="184"/>
+  <use href="#diamond" x="248" y="98"/>
+  <use href="#diamond" x="416" y="184"/>
+  <use href="#diamond" x="584" y="270"/>
+</svg>

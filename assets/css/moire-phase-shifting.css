@@ -1,0 +1,179 @@
+#moire-phase {
+  --ink: #19374b;
+  --teal: #006b62;
+  --orange: #b44619;
+  --rule: #cadfdb;
+  --muted: #49616e;
+}
+
+#moire-phase [hidden] { display: none; }
+
+#moire-phase figure {
+  display: block;
+  float: none;
+  width: 100%;
+  max-width: 700px;
+  margin: 1.5em auto;
+}
+
+#moire-phase .mp-panel, #moire-phase .mp-note {
+  background: #f3f8f7;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 21px 24px 16px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.55;
+}
+
+#moire-phase figcaption {
+  display: block;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+#moire-phase .mp-profile { max-width: 640px; }
+#moire-phase .mp-profile img {
+  display: block;
+  margin: 0;
+  width: 100%;
+  height: auto;
+}
+
+#moire-phase .mp-controls {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid var(--teal);
+  border-radius: 5px;
+}
+
+#moire-phase button {
+  display: block;
+  margin: 0;
+  min-width: 0;
+  min-height: 42px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--teal);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+#moire-phase button + button { border-left: 1px solid var(--rule); }
+#moire-phase button:first-child { border-radius: 3px 0 0 3px; }
+#moire-phase button:last-child { border-radius: 0 3px 3px 0; }
+#moire-phase button:hover { background: #e0f1ec; }
+#moire-phase button[aria-pressed="true"] { color: white; background: var(--teal); }
+#moire-phase :is(button, summary):focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+  z-index: 1;
+}
+
+#moire-phase .mp-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5%;
+  max-width: 568px;
+  margin: 16px auto;
+  text-align: center;
+  font-size: 17px;
+}
+
+#moire-phase .mp-field {
+  position: relative;
+  margin: 13px 0 7px;
+}
+
+#moire-phase canvas { display: block; width: 100%; height: auto; border-radius: 3px; }
+
+#moire-phase .mp-field span {
+  position: absolute;
+  transition: none;
+  top: var(--sample-position);
+  left: 50%;
+  width: 19px;
+  height: 19px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 3px solid #ef5e10;
+  box-shadow: 0 0 0 1.5px white, inset 0 0 0 1px white;
+}
+
+#moire-phase .mp-pair strong:first-child, #moire-phase output {
+  display: block;
+  font-weight: 650;
+}
+
+#moire-phase .mp-pair > div:first-child output { color: var(--teal); }
+#moire-phase .mp-pair > div:last-child output { color: var(--orange); }
+
+#moire-phase .mp-note { margin: 1.3em 0; padding: 13px 17px; }
+#moire-phase summary { color: var(--teal); cursor: pointer; font-weight: 600; }
+#moire-phase .mp-note p { margin: 1em 0 0; font-size: .94em; line-height: 1.8; }
+
+#moire-phase .mp-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 20px;
+  margin: 19px 0 10px;
+  font-size: 15px;
+}
+
+#moire-phase .mp-legend span { display: flex; align-items: center; gap: 7px; }
+#moire-phase .mp-legend span::before {
+  content: "";
+  width: 24px;
+  border-top: 6px solid #79bbb2;
+}
+
+#moire-phase .mp-legend span + span::before { border-top: 3px dashed var(--orange); }
+#moire-phase svg {
+  display: block;
+  width: 100%;
+  max-width: 565px;
+  margin: auto;
+  fill: var(--ink);
+  font: 19px "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+#moire-phase .mp-grid { stroke: #cfdfde; stroke-width: 1.2; }
+#moire-phase .mp-axis { stroke: #869fa7; stroke-width: 1.5; fill: none; }
+#moire-phase .mp-true { stroke: #79bbb2; stroke-width: 9; }
+#mp-recovered { stroke: var(--orange); stroke-width: 3; stroke-dasharray: 7 5; fill: none; }
+#mp-samples { fill: white; stroke: var(--orange); stroke-width: 3; }
+#moire-phase .mp-xlabel { text-align: center; font-size: 14px; color: var(--muted); }
+
+#mp-result {
+  margin-top: 14px;
+  padding-top: 13px;
+  border-top: 1px solid var(--rule);
+  color: var(--orange);
+  text-align: center;
+  font-size: 17px;
+}
+
+@media (max-width: 620px) {
+  #moire-phase .mp-panel { padding: 15px 12px 12px; }
+  #moire-phase .mp-pair { font-size: 15px; }
+  #moire-phase button { font-size: 14px; padding: 8px 11px; }
+  #moire-phase .mp-legend { font-size: 13px; gap: 3px 12px; }
+  #moire-phase svg { font-size: 21px; }
+  #mp-result { font-size: 15px; }
+}
+
+@media (max-width: 370px) {
+  #moire-phase button { font-size: 13px; padding: 7px; }
+  #moire-phase .mp-field span { width: 15px; height: 15px; }
+}

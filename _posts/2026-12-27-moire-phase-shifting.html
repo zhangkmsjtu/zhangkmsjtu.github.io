@@ -1,0 +1,119 @@
+---
+layout: single
+title: '两张云纹图一模一样，怎样分清左移和右移？'
+permalink: /posts/moire-phase-shifting/
+date: 2026-12-27 15:45:00 +0800
+categories: [实验力学, 光学测量]
+tags:
+  - 三方向云纹干涉仪
+  - 四步相移法
+  - 相位展开
+  - 光栅干涉
+  - 空间采样
+mathjax: false
+excerpt: >-
+  <p>试件上边向右移了 2.50 微米，怎么会算成向左移了 0.83 微米？切换四张相移图，再把测点间距加倍，亲手找出方向在哪一步读反了。</p>
+  <img src="/images/moire-phase-shifting.svg" alt="同一测点在两种错动方向下的四步相移灰度曲线">
+---
+
+<p>把两张云纹图叠起来，亮纹压着亮纹，暗纹压着暗纹。可拍第一张时，试件的上边向右移了 2.50 微米，拍第二张时，它向左移了同样的距离。要是把照片背面的标签撕掉，还能把它们分开吗？</p>
+
+<link rel="stylesheet" href="/assets/css/moire-phase-shifting.css">
+<div id="moire-phase" lang="zh-CN">
+<p>这是<a href="/posts/how-three-direction-moire-works/">上一篇三方向云纹干涉仪</a>里留下的问题。还是那块高 10 毫米的正方形测区，底边固定，每一层向左或向右挪动的距离都与它离底边的高度成正比。这次只看测水平位移的那一路光。</p>
+<p>先把相机对准距底边 3.75 毫米的 P 点。两张图上，这一点的灰度都是 128。要分清它们，得在试件还保持着各自变形的时候，多拍几张。</p>
+
+<h2>试件停住，让光走一步</h2>
+<p>在上海交通大学公开的<a href="https://patents.google.com/patent/CN1740738A/zh">面内三方向云纹干涉仪</a>里，反射镜背后连着压电陶瓷管。调一下电压，陶瓷管就会伸缩，带着镜子挪动，光走过的路程也跟着改变。这样就能调节两束光的波峰彼此错开多少。这个错开的程度，用角度表示，叫作<strong>相位差</strong>。</p>
+<p>假设把两束光的相对相位每次增加四分之一圈。先拍一张，再调三次，每调一次拍一张，就有了 0°、90°、180° 和 270° 四张图。试试先从 0° 切到 90°，看两个橙圈里的灰色往哪边变。</p>
+
+<figure id="mp-viewer" class="mp-panel" hidden aria-label="比较向右和向左错动时的四张相移图">
+  <div class="mp-controls" role="group" aria-label="选择光路附加相移">
+    <button type="button" data-angle="0" aria-pressed="true">0°</button>
+    <button type="button" data-angle="90" aria-pressed="false">90°</button>
+    <button type="button" data-angle="180" aria-pressed="false">180°</button>
+    <button type="button" data-angle="270" aria-pressed="false">270°</button>
+  </div>
+  <div class="mp-pair">
+    <div>
+      <strong>上边向右移</strong>
+      <div class="mp-field"><canvas width="480" height="401" aria-label="向右错动的模拟云纹"></canvas><span></span></div>
+      <output aria-label="向右错动时的灰度"></output>
+    </div>
+    <div>
+      <strong>上边向左移</strong>
+      <div class="mp-field"><canvas width="480" height="401" aria-label="向左错动的模拟云纹"></canvas><span></span></div>
+      <output aria-label="向左错动时的灰度"></output>
+    </div>
+  </div>
+  <div class="mp-controls" role="group" aria-label="选择观察点">
+    <button type="button" data-height="3.75" aria-pressed="true">P 点 · 3.75 mm</button>
+    <button type="button" data-height="10" aria-pressed="false">顶边 · 10 mm</button>
+  </div>
+  <figcaption>水平光路的理想模拟。橙圈标出同一高度的测点，灰度数值越大越亮。上排按钮改变光路，下排按钮移动观察位置。</figcaption>
+</figure>
+
+<p>第一张，两边都是 128。第二张，右移那组降到 <strong>28</strong>，左移那组升到 <strong>228</strong>。第三张又在 128 相遇，第四张则交换了明暗。两次实验中的 P 点，原来一个正处在往暗处走的半圈，另一个正处在往亮处走的半圈。</p>
+<figure class="mp-profile">
+  <img src="/images/moire-phase-shifting.svg" alt="P 点在 0、90、180、270 度相移下，右移组灰度依次为 128、28、128、228，左移组依次为 128、228、128、28" width="640" height="360">
+  <figcaption>P 点的四次读数。横轴是人为加到光路上的相移。圆点和菱形是模拟的四次曝光，曲线画出了两次曝光之间亮度怎样变化。</figcaption>
+</figure>
+
+<h2>第二张已经分出了明暗，后两张有什么用？</h2>
+<p>假如只拿到一张灰度为 28 的照片，你还得知道那一小块原来有多亮。换个表面，反光弱一些，同一个数就可能代表完全不同的位置。</p>
+<p>四步相移有个巧妙的做法。把<strong>第一张减第三张</strong>，再把<strong>第四张减第二张</strong>。两次相减都消掉了四张图共有的背景亮度。把这两个差分别当成箭头的横、纵坐标，箭头指向的角度就是这一点在明暗周期里的位置。</p>
+<p>拿 P 点试算。右移那组，横坐标是 128 − 128 = 0，纵坐标是 228 − 28 = 200，箭头朝上，读作 +90°。左移那组的箭头朝下，读作 −90°。这两个角度足以把题目给出的两种情况分开。</p>
+<details class="mp-note">
+  <summary>把四次读数写成一个公式</summary>
+  <p>用 δ 表示光路附加的相移，φ 表示待测相位。理想灰度为 <strong>I(δ) = A + B cos(φ + δ)</strong>。本例中背景 A = 128，调制幅值 B = 100。</p>
+  <p>令 X = I(0°) − I(180°)，Y = I(270°) − I(90°)，就有 X = 2B cos φ，Y = 2B sin φ。用 <strong>atan2(Y, X)</strong> 保留象限信息，X 为零也能读出箭头方向。若 X 和 Y 同时为零，这一点就没有可辨认的方向。</p>
+  <p>本例设加载前相位为零，向右位移使相位增加。实测时要用已知方向的小位移校准正负号，对加载前后各自求相位，再将两者之差折回一个周期。四步等间隔的写法见 <a href="https://wp.optics.arizona.edu/jcwyant/wp-content/uploads/sites/13/2016/08/phaseshiftinginterferometry.pdf#page=6">James C. Wyant 的相移干涉讲义第 6 页</a>。</p>
+</details>
+
+<h2>换到顶边，为什么四张又都一样了？</h2>
+<p>回到上面的图，点一下“顶边”，再切一遍四个角度。左右两组读数现在都是 <strong>228、128、28、128</strong>。更有意思的是，牢牢固定的底边也会给出这四个数。</p>
+<p>沿用上一篇<a href="https://doi.org/10.3390/s21144894">每毫米 1200 线的光栅算例</a>。取正、负一级衍射光干涉时，一个明暗周期对应半个栅距，恰好是 5/12 微米。顶边移动 2.50 微米，向右恰好走完 6 圈，向左恰好倒走 6 圈，箭头都回到了起点。</p>
+<p>再看 P 点。它在整个高度的八分之三处，所以向右那次共走了 6 × 3/8 = <strong>2.25 圈</strong>。四张照片给出的 +90° 只留下了末尾的四分之一圈。往回走四分之三圈，箭头也能停在这里。单凭这个角度，连位移的正负都还不能定。</p>
+<p>那两整圈去哪儿找？从位移已知为零的底边，一点一点往上读。</p>
+
+<h2>测点间距加倍，右移怎么成了左移？</h2>
+<p>沿高度把测区等分成 16 段。每上一级，箭头就向正方向转 3/8 圈。到第 6 段，恰好走到 P 点，累计 2.25 圈。到第 16 段，累计 6 圈。沿途把整圈接回去，这个过程叫作<strong>相位展开</strong>。</p>
+<p>现在把刚才的测点隔一个丢掉一个。试件和四张照片都没动，只把 16 段改成了 8 段。看看按最短转角接起来的那条线，会落到哪里。</p>
+
+<figure class="mp-panel" id="mp-trace" hidden aria-label="改变取样间距，比较已知的位移与按相邻相位差恢复的结果">
+  <div class="mp-controls" role="group" aria-label="沿高度选择采样间隔">
+    <button type="button" data-steps="16" aria-pressed="true">16 段 · 0.625 mm</button>
+    <button type="button" data-steps="8" aria-pressed="false">8 段 · 1.25 mm</button>
+  </div>
+  <div class="mp-legend"><span>设定的位移</span><span>按最短转角还原</span></div>
+  <svg viewBox="0 0 520 292" role="img" aria-label="累计周期随测点高度的变化，设定值从底边的零圈增加到顶边的六圈">
+    <g class="mp-grid"><path d="M56 44H480M56 94H480M56 144H480M56 244H480"/></g>
+    <path class="mp-axis" d="M56 32V244M56 194H480"/>
+    <g text-anchor="end">
+      <text x="44" y="51">6</text><text x="44" y="101">4</text>
+      <text x="44" y="151">2</text><text x="44" y="201">0</text><text x="44" y="251">−2</text>
+    </g>
+    <text x="12" y="21">累计周期</text>
+    <g text-anchor="middle">
+      <text x="56" y="274">0</text><text x="162" y="274">2.5</text>
+      <text x="268" y="274">5</text><text x="374" y="274">7.5</text><text x="480" y="274">10</text>
+    </g>
+    <path class="mp-true" d="M56 194L480 44"/>
+    <polyline id="mp-recovered"/>
+    <g id="mp-samples"></g>
+  </svg>
+  <div class="mp-xlabel">距底边的高度（毫米）</div>
+  <output aria-live="polite" id="mp-result"></output>
+  <figcaption>这里只取上边向右移 2.50 微米的那组图。每个圆点都由该高度的四次模拟曝光算出。从底边开始，每次在可能的转角里选绝对值最小的一个。</figcaption>
+</figure>
+
+<p>每隔 1.25 毫米读一次，实际每步向前转了 3/4 圈。可光看相邻两支箭头，<strong>向前转 270°，和向后转 90°，起点终点完全相同</strong>。程序每次都选较短的那一段，8 次就倒退了 2 圈。换成位移，读数成了向左 0.83 微米。</p>
+<p>这条算错的线依然笔直，甚至把每个保留下来的测点代回亮度公式，四张图的灰度都能一一对上。要拆穿它，找回第一个被丢掉的点就够了。在距底边 0.625 毫米处，原来的直线给出 +135°，读反的直线给出 −45°。相差整整半圈，亮暗刚好对调。</p>
+
+<h2>在实验台上，先检查哪一段？</h2>
+<p>我会先找条纹最密的地方，沿着穿过条纹的方向，看看相邻有效测点到底隔了多远。对上面这种<a href="https://doi.org/10.1364/AO.21.002470">逐点展开方法</a>，已知起点、数据无噪声时，要保证能按最短转角接对，相邻点的真实相位变化量绝对值须小于半圈。恰好半圈，往哪边转都一样近。</p>
+<p>把这个条件用在今天的算例上，10 毫米内有 6 圈，间距就要小于 10 ÷ 12 ≈ 0.833 毫米。这个数取决于当地的位移梯度。换到钻孔附近，哪怕相机的像素间距处处相同，孔边陡变的区域和远处平缓的区域也要分别检查。遇到孔洞，不能把空白两侧当作紧挨着的两个测点。</p>
+<p>还有一个细节值得回到相机前看。四步相减的推导假定明暗变化是一条余弦曲线。如果实测曲线里混入了高次谐波，算出的箭头本身就可能偏转。课题组在 <a href="https://doi.org/10.1364/AO.54.004989"><em>Applied Optics</em> 上发表的相位提取研究</a>给出了一种做法。在一个周期里多采几次，用离散傅里叶级数提取基频分量，再重建四幅相隔 90° 的图。最后算角度时仍然用四幅图，采集时却可以用上更多信息。</p>
+<p>回到那两张撕掉了标签的照片。假如两次实验各有机会再按一次快门，我会把相移调到 90°，看 P 点。变暗的那张贴“向右”，变亮的那张贴“向左”。要是再问一句“你怎么知道顶边移了 2.50 微米？”，我会把四张图都摊开，指给你看从底边一路往上的那一串测点。</p>
+</div>
+<script defer src="/assets/js/moire-phase-shifting.js"></script>
