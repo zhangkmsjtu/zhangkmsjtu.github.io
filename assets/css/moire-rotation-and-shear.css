@@ -1,0 +1,217 @@
+#moire-rotation {
+  --rs-ink: #19374b;
+  --rs-teal: #006b62;
+  --rs-clay: #aa4018;
+  --rs-line: #c7deda;
+  --rs-grey: #49616e;
+}
+
+#moire-rotation [hidden] { display: none; }
+#moire-rotation figure {
+  display: block;
+  float: none;
+  width: 100%;
+  max-width: 680px;
+  margin: 1.45em auto;
+}
+
+#moire-rotation .rs-panel, #moire-rotation .rs-math {
+  color: var(--rs-ink);
+  border: 1px solid var(--rs-line);
+  border-radius: 7px;
+  background: #f3f8f7;
+  padding: 20px 22px 16px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.55;
+}
+
+#moire-rotation figcaption {
+  display: block;
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--rs-grey);
+  line-height: 1.75;
+}
+
+#moire-rotation canvas, #moire-rotation svg, #moire-rotation .rs-fringes img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 3px;
+}
+
+#moire-rotation .rs-grid, #moire-rotation .rs-demo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 418px;
+  margin: 0 auto 16px;
+  gap: 6px 6%;
+  text-align: center;
+  font-size: 17px;
+}
+
+#moire-rotation .rs-row {
+  grid-column: span 2;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  color: var(--rs-grey);
+  font-size: 14px;
+}
+
+#moire-rotation .rs-row::before, #moire-rotation .rs-row::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--rs-line);
+}
+
+#moire-rotation .rs-target, #moire-rotation .rs-map { position: relative; }
+#moire-rotation .rs-target::after {
+  content: "";
+  position: absolute;
+  left: 37.5%;
+  top: 50%;
+  width: 17px;
+  height: 17px;
+  transform: translate(-50%, -50%);
+  border: 3px solid #ed5e0f;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px white, inset 0 0 0 1px white;
+}
+
+#moire-rotation .rs-buttons {
+  display: flex;
+  max-width: 100%;
+  width: fit-content;
+  margin: 0 auto;
+  background: white;
+  border-radius: 5px;
+  border: 1px solid var(--rs-teal);
+}
+
+#moire-rotation button {
+  display: block;
+  margin: 0;
+  min-width: 0;
+  min-height: 42px;
+  padding: 8px 17px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--rs-teal);
+  cursor: pointer;
+}
+
+#moire-rotation button + button { border-left: 1px solid var(--rs-line); }
+#moire-rotation button:first-child { border-radius: 3px 0 0 3px; }
+#moire-rotation button:last-child { border-radius: 0 3px 3px 0; }
+#moire-rotation button:hover { background: #e0f1ec; }
+#moire-rotation button[aria-pressed="true"] { background: var(--rs-teal); color: white; }
+#moire-rotation :is(button, input, summary):focus-visible {
+  outline: 3px solid var(--rs-clay);
+  outline-offset: 3px;
+  z-index: 1;
+}
+
+#moire-rotation .rs-demo {
+  margin: 17px auto 3px;
+  align-items: start;
+  max-width: 560px;
+  gap: 0 4%;
+}
+
+#moire-rotation .rs-demo strong { display: block; }
+#moire-rotation .rs-map { width: 80%; margin: 10% auto; }
+#moire-rotation .rs-map::after {
+  content: "";
+  position: absolute;
+  width: 141.42136%;
+  left: 0;
+  bottom: 0;
+  transform-origin: left center;
+  transform: rotate(-45deg);
+  border-top: 2px dashed #ff742a;
+  filter: drop-shadow(0 0 1px white);
+}
+
+#moire-rotation svg text {
+  fill: var(--rs-clay);
+  font: bold 24px Arial, sans-serif;
+}
+
+#moire-rotation .rs-slider {
+  padding: 14px 0 0;
+  border-top: 1px solid var(--rs-line);
+  text-align: center;
+  font-size: 16px;
+}
+
+#moire-rotation .rs-slider label {
+  display: inline-block;
+  margin: 0 9px 0 0;
+  font: inherit;
+}
+
+#moire-rotation output { font-weight: 650; color: var(--rs-teal); }
+#moire-rotation .rs-slider input {
+  display: block;
+  width: 100%;
+  height: 26px;
+  padding: 0;
+  margin: 6px 0 0;
+  accent-color: var(--rs-teal);
+  cursor: pointer;
+  box-shadow: none;
+}
+
+#moire-rotation .rs-ends {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--rs-grey);
+}
+
+#moire-rotation .rs-values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 18px 0 0;
+  padding: 12px 0;
+  border-block: 1px solid var(--rs-line);
+  text-align: center;
+  font-size: 15px;
+}
+
+#moire-rotation .rs-values output {
+  display: block;
+  margin-top: 4px;
+  font-size: 20px;
+  color: var(--rs-clay);
+}
+
+#moire-rotation .rs-math { padding: 13px 17px; margin: 1.3em 0; }
+#moire-rotation summary { color: var(--rs-teal); font-weight: 600; cursor: pointer; }
+#moire-rotation .rs-math p { margin: 1em 0 0; font-size: .94em; line-height: 1.8; }
+
+@media (max-width: 620px) {
+  #moire-rotation .rs-panel { padding: 15px 12px 12px; }
+  #moire-rotation .rs-grid, #moire-rotation .rs-demo, #moire-rotation .rs-slider { font-size: 15px; }
+  #moire-rotation button { font-size: 14px; padding: 8px 12px; }
+  #moire-rotation .rs-values { font-size: 13px; gap: 2px; }
+  #moire-rotation .rs-values output { font-size: 16px; }
+  #moire-rotation .rs-demo { gap: 0; }
+  #moire-rotation svg text { font-size: 28px; }
+  #moire-rotation .rs-target::after { width: 15px; height: 15px; }
+}
+
+@media (max-width: 370px) {
+  #moire-rotation button { font-size: 13px; padding: 7px; }
+  #moire-rotation .rs-values { font-size: 12px; }
+  #moire-rotation .rs-values output { font-size: 14px; }
+}

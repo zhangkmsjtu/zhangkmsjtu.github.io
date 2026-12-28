@@ -1,0 +1,127 @@
+---
+layout: single
+title: '云纹一样密，哪块试件只转了个角度？'
+permalink: /posts/moire-rotation-and-shear/
+date: 2026-12-28 12:40:00 +0800
+categories: [实验力学, 光学测量]
+tags:
+  - 三方向云纹干涉仪
+  - 光栅应变花
+  - 刚体转动
+  - 纯剪切
+  - 剪应变
+  - 相移法
+mathjax: false
+excerpt: >-
+  <p>两块试件，一块只转了个角度，另一块的直角被挤小了。水平和竖直两路云纹分别一模一样。打开 45° 光路，沿对角线走一遍，能认出哪块变了形吗？</p>
+  <img src="/images/moire-rotation-and-shear.svg" alt="甲乙两幅同样密的斜向云纹，橙线沿同一条对角线穿过测区">
+---
+
+<p>把一张方形卡片平放在桌上，按住左下角，顺时针转一点。卡片的四个角还是直角，两条对角线也和原来一样长。要是用云纹干涉仪看这张卡片，却能看到满满一幅条纹。</p>
+
+<link rel="stylesheet" href="/assets/css/moire-rotation-and-shear.css">
+<div id="moire-rotation" lang="zh-CN">
+<p><a href="/posts/how-three-direction-moire-works/">第一篇</a>里，我们把一个正方形推歪，用第三路光量它的对角线。<a href="/posts/moire-phase-shifting/">第二篇</a>里，我们看到，往相反方向移动可能拍出一模一样的照片。今天把这两件事放在同一张实验台上。</p>
+
+<h2>两块试件，四张照片</h2>
+<p>甲、乙两块试件上各画了一个边长 10 毫米的正方形。左下角 A 固定，右上角记作 B。这次放开了底边，让它也能转动。两块试件的上边都向右移了 2.50 微米，一块保持了原来的方形，另一块被剪切成了菱形。</p>
+<p>在这个小变形算例里，越往上，向右移得越多。越往右，竖直方向挪动的距离越大。两种变化都是线性的。我们约定向右、向上为正，试件移动前画面处处最亮。</p>
+<p>先看三方向云纹干涉仪的水平和竖直两路。横着排的亮纹从下到上跨了 6 个周期，竖着排的亮纹从左到右也跨了 6 个周期。把甲乙两列对调，你能看出来吗？</p>
+
+<figure class="rs-panel" id="rs-pair" hidden aria-label="比较两块试件的水平与竖直云纹，切换竖直光路的附加相移">
+  <div class="rs-grid">
+    <strong>试件甲</strong><strong>试件乙</strong>
+    <div class="rs-row">水平光路</div>
+    <canvas width="361" height="361" aria-label="甲的水平位移图，沿高度有六个明暗周期"></canvas>
+    <canvas width="361" height="361" aria-label="乙的水平位移图，与甲相同"></canvas>
+    <div class="rs-row">竖直光路</div>
+    <div class="rs-target"><canvas width="361" height="361" aria-label="甲的竖直位移图"></canvas></div>
+    <div class="rs-target"><canvas width="361" height="361" aria-label="乙的竖直位移图"></canvas></div>
+    <output aria-label="甲的观察点灰度"></output><output aria-label="乙的观察点灰度"></output>
+  </div>
+  <div class="rs-buttons" role="group" aria-label="选择竖直光路的附加相移">
+    <button type="button" data-phase="0" aria-pressed="true">原图</button>
+    <button type="button" data-phase="90" aria-pressed="false">竖直光路相移 ¼ 圈</button>
+  </div>
+  <figcaption>模拟曝光。橙圈位于距左边 3.75 毫米处。切换下方按钮，只改变竖直光路中两束光的相对相位，试件保持静止。</figcaption>
+</figure>
+
+<p>按前两篇的光栅参数，6 个周期对应 2.50 微米。现在只差一个正负号。右边究竟向上走了 2.50 微米，还是向下走了 2.50 微米？</p>
+<p>从左边数到橙圈，刚好走过 6 × 3/8 = 2.25 个周期。两种走法都停在灰度 128。给光路再加四分之一圈，甲从 −2.25 圈走到 −2 圈，变亮到 228。乙从 +2.25 圈走到 +2.5 圈，变暗到 28。这样就认出来了，<strong>甲的右边向下走，乙的右边向上走。</strong></p>
+<p>拿起手边的卡片再试一次。上边往右走时，右边会往哪儿走？</p>
+
+<h2>打开 45° 光路，沿着 AB 走一遍</h2>
+<p>这次把附加相移调回零。下图的橙色虚线都从左下角 A 指向右上角 B。请想象用笔尖沿虚线划过去，先看甲，再看乙。</p>
+
+<figure class="rs-fringes">
+  <img src="/images/moire-rotation-and-shear.svg" width="680" height="370" alt="甲图中 AB 与亮纹平行，乙图中 AB 垂直穿过一系列明暗条纹">
+  <figcaption>45° 光路测的是沿原对角线方向的位移。两幅模拟图中相邻亮纹的间距相同，条纹的走向相差 90°。</figcaption>
+</figure>
+
+<p>在甲图里，笔尖一直待在同一条亮纹上。乙图里，笔尖反复经过亮处和暗处，走到 B 时差不多跨了八个半周期。</p>
+<p><strong>甲就是那张转过角度的卡片。</strong>它的 B 点向右走 2.50 微米，又向下走 2.50 微米。把这两步分别投影到 AB 上，向右那步贡献了约 +1.77 微米，向下那步贡献了约 −1.77 微米，刚好抵消。沿 AB 的其他点也一样。</p>
+<p>乙的 B 点向右、向上各走 2.50 微米。两步在 AB 方向上相加，对角线伸长了约 <strong>3.54 微米</strong>。除以原长 14.14 毫米，得到 250 微应变。另一条对角线则缩短了同样的长度。</p>
+<p>为什么甲的画面里还有这么多亮纹？把笔尖从 AB 挪开，沿另一条对角线划过去。这次它也会穿过一条条亮纹。整张卡片一起转时，不同位置的点各自画弧，沿 45° 方向的位移自然可以不同。要量 AB 的伸缩，得比较<strong>落在 AB 上的点</strong>。</p>
+
+<h2>从转动到剪切，中间恰好是第一篇</h2>
+<p>现在让上边始终向右移 2.50 微米，只调右边的竖直位移。把滑块从最左端拉到中间，停一下。此时底边又固定住了，斜向光路里出现的却是横纹。</p>
+
+<figure class="rs-panel" id="rs-lab" hidden aria-label="连续改变右边的竖直位移，比较测区轮廓、斜向条纹和应变">
+  <div class="rs-buttons" role="group" aria-label="选择一种运动">
+    <button type="button" data-shift="-2.5" aria-pressed="true">刚体转动</button>
+    <button type="button" data-shift="0" aria-pressed="false">简单剪切</button>
+    <button type="button" data-shift="2.5" aria-pressed="false">纯剪切</button>
+  </div>
+  <div class="rs-demo">
+    <div>
+      <strong>测区轮廓</strong>
+      <svg viewBox="0 0 300 300" role="img" aria-label="原始正方形为虚线，移动后轮廓为青色，橙色线连接 A、B">
+        <rect x="44" y="66" width="168" height="168" fill="white" stroke="#8096a3" stroke-width="2.3" stroke-dasharray="6 5"/>
+        <g id="rs-shape">
+          <rect width="168" height="168" fill="#088276" fill-opacity=".09" stroke="#006b62" stroke-width="3"/>
+          <path d="M42 0v168M84 0v168M126 0v168M0 42h168M0 84h168M0 126h168" fill="none" stroke="#80b8b1" stroke-width="1.6"/>
+          <path d="M0 0L168 168" stroke="#b1461b" stroke-width="3.5"/>
+        </g>
+        <circle cx="44" cy="234" r="5" fill="#b1461b"/>
+        <text x="21" y="255">A</text>
+        <g id="rs-point-b"><circle r="5" fill="#b1461b"/><text x="8" y="-5">B</text></g>
+      </svg>
+    </div>
+    <div>
+      <strong>45° 光路</strong>
+      <div class="rs-map"><canvas width="361" height="361" aria-label="斜向位移对应的模拟云纹，橙色虚线标示原对角线"></canvas></div>
+    </div>
+  </div>
+  <div class="rs-slider">
+    <label for="rs-shift">右边的竖直位移</label>
+    <output id="rs-move" for="rs-shift"></output>
+    <input id="rs-shift" type="range" min="-2.5" max="2.5" step="0.05" value="-2.5">
+    <div class="rs-ends"><span>下移 2.50 μm</span><span>0</span><span>上移 2.50 μm</span></div>
+  </div>
+  <div class="rs-values">
+    <div>AB 伸长量<output id="rs-length" for="rs-shift"></output></div>
+    <div>沿 AB 的周期数<output id="rs-count" for="rs-shift"></output></div>
+    <div>直角减小量<output id="rs-angle" for="rs-shift"></output></div>
+  </div>
+  <figcaption>左图把两条边的偏转角放大 800 倍，突出夹角变化。右图按真实设定的微小位移模拟，橙线标出原来的 AB。读数采用小变形近似。</figcaption>
+</figure>
+
+<p>停在中间时，只有向右那一步贡献了伸长量。AB 伸长约 1.77 微米，斜向读数跨过 4.24 个周期。这就是第一篇的<strong>简单剪切</strong>。再往右拉到底，右边向上走，和上边一起把 A 处的直角挤小，AB 的伸长量随之翻倍。</p>
+<p>看 A 点引出的两条边也能算出答案。甲的两条边都顺时针转了约 250 微弧度，夹角保持不变。乙的一条边顺时针转，另一条逆时针转，原来的直角一共减小了 500 微弧度。这个角度变化就是本例的<strong>工程剪应变</strong>。</p>
+
+<details class="rs-math">
+  <summary>按位移场复算一次，为什么会出现 8.49 个周期？</summary>
+  <p>取 A 为原点，向右为 x 正向，向上为 y 正向。边长 L = 10 毫米，上边的水平位移 a = 2.50 微米，右边的竖直位移为 b。各层均匀错动，水平、竖直位移分别是 u = ay/L、v = bx/L。</p>
+  <p>三个方向的读数为 u、v 和 (u + v)/√2。沿 AB 有 x = y，所以 AB 的一阶伸长量是 (a + b)/√2。乙的 b = a，代入得到 3.5355… 微米。</p>
+  <p>沿用<a href="https://doi.org/10.3390/s21144894">每毫米 1200 线的光栅</a>，正、负一级衍射光干涉时，一个周期对应 5/12 微米。于是乙沿 AB 跨过 6√2 ≈ 8.49 个周期。模拟灰度取 128 + 100 cos(2πN + δ)，N 是带正负号的位移周期数，δ 是附加相移。初始相位处处为零。</p>
+  <p>工程剪应变 γ<sub>xy</sub> = ∂u/∂y + ∂v/∂x = (a + b)/L。换算时把 a、b 和 L 写成同一单位。一般的<a href="https://www.its.caltech.edu/~me35c/classlecturenotes_13-14/Topic%2030.pdf#page=3">三向应变花关系</a>是 γ<sub>xy</sub> = 2ε<sub>45°</sub> − ε<sub>0°</sub> − ε<sub>90°</sub>。这里水平与竖直的正应变都为零，因此工程剪应变恰好是 AB 正应变的两倍。</p>
+  <p>甲取 b = −a，使用<a href="https://ocw.mit.edu/courses/2-080j-structural-mechanics-fall-2013/71034688fba0ff26d25653a4bd236a4a_MIT2_080JF13_Lecture2.pdf#page=7">微小刚体转动的一阶位移场</a>。精确转动中，AB 的真实长度始终不变。若沿原方向投影，还会有一个与转角平方同阶的小量。本例转角约 0.014°，略去这一项后，甲沿 AB 处处同亮。</p>
+</details>
+
+<h2>钻完一个小孔，为什么要留意这点转动？</h2>
+<p>金香花、陈巨兵、辛全成曾在《实验力学》上介绍<a href="https://pubs.cstam.org.cn/data/article/jem/preview/pdf/sylx200501012.pdf#page=6">用钻孔法和光栅应变花测量复合材料残余应力</a>。想象一下，钻孔后把试件放回测量位置，很难保证它恰好回到原来的姿态。孔边的材料因应力释放而移动，整块试件也可能跟着转了一点。</p>
+<p>假如水平、竖直两路记录了同一次转动，坐标也已对齐，那么按上一节的加法，转动贡献的两项正好相消。要是分两次读图，中途夹具又偏了一点呢？假设沿高度读水平位移，算出的斜率为 +250 微弧度。再沿宽度读竖直位移，算出的斜率只有 −230 微弧度。相加剩下的 20 微弧度，就可能被当成材料的剪切。</p>
+<p>如果三个方向都记录了同一时刻的状态，就多了一种核对办法。先用相移和相位展开得到带正负号的水平、竖直位移，算出 AB 应当伸长多少，再沿 45° 图的 AB 实际读一遍。两边对不上，就有理由回头核对拍摄时的姿态和取点位置。至于<a href="/posts/moire-closure-and-hole-drilling/">三路读数都对得上，结果仍会偏在哪里</a>，还得回到光路本身。</p>
+<p>再看甲图，最能说明问题的恰好是那条从头亮到尾的 AB。它旁边排满了条纹，它自己却连一个明暗周期都没有走过。</p>
+</div>
+<script defer src="/assets/js/moire-rotation-and-shear.js"></script>
