@@ -1,0 +1,116 @@
+---
+layout: single
+title: '钻了四步，就能测清四层残余应力吗？'
+permalink: /posts/moire-depth-resolution/
+date: 2026-12-29 15:57:00 +0800
+categories: [实验力学, 光学测量]
+tags:
+  - 三方向云纹干涉仪
+  - 增量钻孔法
+  - 残余应力
+  - 反算层数
+  - 深度分辨率
+mathjax: false
+excerpt: >-
+  <p>孔深 0.15 毫米处多读了 10 纳米，反算出的应力曲线就有了一个峰、一个谷。四个读数都能精确对上。要查这个峰是真是假，该翻回哪次停钻的云纹图？</p>
+  <img src="/images/moire-depth-resolution.svg" alt="四个相同的水平读数，可能对应均匀应力加一次读数偏差，也可能对应真实的应力起伏">
+---
+
+<p>有一条残余应力曲线，前两层平平的，都是 40 兆帕。到了第三层，突然升到 60 兆帕，紧接着又跌到 10 兆帕。把这四个数代回去算，四次停钻拍到的云纹，水平位移读数一个纳米都不差。</p>
+
+<link rel="stylesheet" href="/assets/css/moire-depth-resolution.css">
+<div id="moire-resolution" lang="zh-CN">
+<p>如果这是一块磨削过的试件，看到这个峰，很容易顺着深度去想，磨削的影响是不是一直到了表面以下 0.15 毫米？</p>
+<p>先把加工工艺放一放。下面这个算例里，我只改了记录本上的一个数，就做出了这个峰，连后面的谷也一起出来了。</p>
+
+<figure class="mr-section">
+  <img src="/images/moire-depth-resolution.svg" width="760" height="380" alt="两种解释都得到 40、80、130、160 纳米。第一种是四层均为 40 兆帕，第三次多读 10 纳米。第二种是四层依次为 40、40、60、10 兆帕，读数无偏差。">
+  <figcaption>同一份水平读数的两种来历。图中的台阶表示各层内假定的应力，台阶的位置由分层方式决定。全文为教学算例，未使用试件实测数据。</figcaption>
+</figure>
+
+<h2>把上次的钻孔步长减半</h2>
+<p><a href="/posts/moire-incremental-hole-drilling/">上一篇</a>钻了两步，每步 0.10 毫米。这次仍钻直径 2 毫米的盲孔，孔左的 A 点、孔右的 B 点各离孔心 2 毫米。终点仍是 0.20 毫米，中途多停两次。每次都从三方向云纹干涉仪的水平光路读出 A、B 间距相对<strong>钻孔前</strong>的变化。</p>
+<p>假定材料各向同性，钻孔过程中保持线弹性，孔和测点对称，试件没有额外的刚体转动，孔附近各层内的面内应力均匀、等双轴，拉应力取正。先只用这一对点，每停一次钻，得到一个数。</p>
+
+<div class="mr-table">
+  <table>
+    <caption>各层每有 1 兆帕拉应力，对本次水平读数贡献多少纳米？</caption>
+    <thead><tr><th scope="col">孔深<br>毫米</th><th scope="col">第 1 层</th><th scope="col">第 2 层</th><th scope="col">第 3 层</th><th scope="col">第 4 层</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">0.05</th><td>1.0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><th scope="row">0.10</th><td>1.2</td><td>0.8</td><td>0</td><td>0</td></tr>
+      <tr><th scope="row">0.15</th><td>1.4</td><td>1.1</td><td>0.5</td><td>0</td></tr>
+      <tr><th scope="row">0.20</th><td>1.6</td><td>1.4</td><td>0.6</td><td>0.4</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>表里的系数是为这道题编的。把前两列合起来，再把后两列合起来，看 0.10 和 0.20 毫米两行，恰好能还原上一篇的两个算式。实际孔形、材料和测点对应的系数要另外求，求法可以看 <a href="https://doi.org/10.1007/s40799-016-0008-x">Zhang、Yuan 和 Chen 关于光学钻孔法标定系数的研究</a>。</p>
+
+<h2>读错的是第三次，为什么第四层错得更大？</h2>
+<p>我们先把四层都设为 40 兆帕。按表逐行相乘再相加，四次应读到 40、80、120、160 纳米。现在只把第三次的 120 写成 130。第四次也和钻前基准比，读到 160 纳米。第三次那笔误写不会累加进来。</p>
+<p>从上往下逐层反算，前两层不受影响。到第三行，多出来的 10 纳米全要记到第三层头上。这一层每兆帕只贡献 0.5 纳米，于是应力被多算了 10 ÷ 0.5 = <strong>20 兆帕</strong>。</p>
+<p>再往下钻，刚才多算的 20 兆帕在第四行里占了 0.6 × 20 = 12 纳米。总数仍是 160 纳米，留给第四层的份额就少了 12 纳米。第四层每兆帕只贡献 0.4 纳米，这一扣，扣掉了 12 ÷ 0.4 = <strong>30 兆帕</strong>。</p>
+<p>现在反过来想。假如材料里真的有 40、40、60、10 兆帕这四层，仪器每次都读得准，记录本上写下来的也恰好是 <strong>40、80、130、160 纳米</strong>。只凭这四个水平读数，怎么区分这两种情形？</p>
+
+<h2>保留四次读数，只拟合两层应力</h2>
+<p>试着把下面的第三次读数从 130 拉回 120，再往左拉一点。盯住最下面两层，看看峰和谷怎么换了位置。然后保持读数不变，切到“两层拟合”。</p>
+
+<figure class="mr-panel" id="mr-fit" hidden>
+  <div class="mr-options" role="group" aria-label="反算层数">
+    <button type="button" data-layers="4" aria-pressed="true">四层反算</button>
+    <button type="button" data-layers="2" aria-pressed="false">两层拟合</button>
+  </div>
+  <div class="mr-line"><label for="mr-third">第三次水平读数</label><output id="mr-reading" for="mr-third">130 纳米</output></div>
+  <input type="range" id="mr-third" min="110" max="130" value="130" step="1" aria-describedby="mr-note">
+  <div class="mr-scale" aria-hidden="true"><span>110</span><span>120</span><span>130</span></div>
+  <div class="mr-labels"><span>深度区间（毫米）</span><span>拉应力（兆帕）</span></div>
+  <div id="mr-profile"></div>
+  <div class="mr-stats" aria-live="polite" aria-atomic="true">
+    <div>代回算得的四次读数（纳米）</div>
+    <div id="mr-pred"></div>
+    <div>读数残差的均方根 <strong id="mr-error"></strong></div>
+  </div>
+  <figcaption id="mr-note">另三次读数固定在 40、80、160 纳米。竖虚线标出 40 兆帕。两种算法都用了四次读数，残差按代回值与读数之差计算。</figcaption>
+</figure>
+
+<p>两层拟合要求上半段共用一个应力值，下半段也共用一个。第三次读到 130 纳米时，算得上半段约 <strong>41.38 兆帕</strong>，下半段约 <strong>39.31 兆帕</strong>。四次读数不再能逐个对上，残差的均方根约为 4.15 纳米。</p>
+<details class="mr-math">
+  <summary>为什么下半段算出来不是 60 和 10 的平均值？</summary>
+  <p>直接平均是 35 兆帕。可第三层和第四层对四次读数的贡献不同。第三次停钻时，第三层已经有贡献，第四层还没露出来。到第四次，二者的权重又分别是 0.6 和 0.4。</p>
+  <p>设上、下两段应力为 p、q，单位为兆帕。合并表中相应的列，四个预测读数依次是 p、2p、2.5p + 0.5q、3p + q，单位为纳米。这里让四个读数的残差平方和最小，各次权重相同。</p>
+  <p>若第三次读数比 120 纳米多出 δ 纳米，其余读数不动，解得 p = 40 + 4δ/29，q = 40 − 2δ/29。把 δ 换成 10 就能复算上面的结果。若各次读数精度不同，或共用钻前参考图带来相关误差，拟合时还要考虑误差的方差和协方差。</p>
+</details>
+
+<p>如果试件本来就均匀，两层给出的数更接近真值。可要是那个峰确实存在，同样的处理也会把它抹平。把两条曲线画在一起，挑一条顺眼的，解决不了这个问题。</p>
+<p>英国国家物理实验室的<a href="https://eprintspublications.npl.co.uk/2517/1/mgpg53.pdf#page=42">钻孔法测量指南</a>在讨论应变片读数时，也提到一层高估、相邻层低估的现象。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9581866/">Schajer 等人对钻孔数据平滑的讨论</a>还指出了压低噪声所付出的分辨率代价。这里用合并层做了一个最简单的取舍。每隔 0.05 毫米拍一组图，说明我们在这些深度上有记录。要说能分开相距 0.05 毫米的应力变化，还得拿出别的证据。</p>
+
+<h2>如果只能多看一组图，选哪一次？</h2>
+<p>做全场测量，有一个很值得利用的条件。上面把每次停钻的一整片位移场压成了一个数，剩下的测点还可以用。比如换一对离孔远些的点，按它们自己的系数，分别算出两种应力分布应当产生的位移，再与实测值比较。<a href="https://terpconnect.umd.edu/~bthan/paper/Residual/1998%20Wu%20-%20Residual%20stress%20part%201%20theory.pdf#page=4">Wu、Lu 和 Han 的云纹干涉钻孔模型</a>就把测点位置写进了各层的位移响应。</p>
+<p>用三方向云纹干涉仪，还可以留在原来那对点上。回到第三次读到 130 纳米的记录。假定那次可能的偏差只发生在水平通道，另外两路各自解相位。手头有四次停钻时拍下的 45° 相移图，先看哪一组最有用？</p>
+
+<figure class="mr-panel" id="mr-check" hidden>
+  <div class="mr-center">选择停钻孔深（毫米）</div>
+  <div class="mr-options" role="group" aria-label="比较不同孔深下的斜向读数">
+    <button type="button" data-step="0" aria-pressed="false">0.05</button>
+    <button type="button" data-step="1" aria-pressed="false">0.10</button>
+    <button type="button" data-step="2" aria-pressed="false">0.15</button>
+    <button type="button" data-step="3" aria-pressed="true">0.20</button>
+  </div>
+  <div class="mr-compare" aria-live="polite" aria-atomic="true">
+    <div class="mr-center">预计的 45° 位移差（纳米）</div>
+    <div class="mr-pair">
+      <div>均匀应力，水平误读<strong id="mr-flat"></strong></div>
+      <div>真实起伏，读数准确<strong id="mr-peak"></strong></div>
+    </div>
+    <div class="mr-center" id="mr-gap"></div>
+  </div>
+  <figcaption>这一问固定使用开头的两种情形，和上面的滑块相互独立。45° 读数取同一对 A、B 点的相对位移在斜向的投影。</figcaption>
+</figure>
+
+<p>若先看最深的那组，两种情形都给出 113.14 纳米。孔钻到这里，真实起伏多出来的 0.6 × 20 和少掉的 0.4 × 30 恰好抵消了。此时，斜着量一次也分不出来。</p>
+<p>我会先翻回 <strong>0.15 毫米</strong>那次停钻的图。按<a href="/posts/how-three-direction-moire-works/">第一篇的投影关系</a>，45° 读数等于水平、竖直两个位移差之和除以 √2。在这个对称算例里，A、B 的竖直位移差为零。若水平那次多读了 10 纳米，斜向应读到 120 ÷ √2 ≈ <strong>84.85 纳米</strong>。若起伏是真的，斜向应读到 130 ÷ √2 ≈ <strong>91.92 纳米</strong>。</p>
+<p>两者只差 7.07 纳米。回到原图，先核对各路的<a href="/posts/moire-phase-shifting/">相移和相位展开</a>，确认<a href="/posts/moire-around-a-hole/">绕孔取到的是同一对点</a>，再检查<a href="/posts/moire-rotation-and-shear/">刚体转动</a>有没有带来竖直位移差。还要看这 7.07 纳米相对于实际测量不确定度够不够大。三路若一道跟错了点，投影关系仍有可能成立。</p>
+<p>所以我想在实验记录本里多留一栏。看到一个峰，除了记下它有多高、离表面多深，还要写下<strong>哪一次停钻、哪一对测点、哪一路的相移图，可以用来检验它</strong>。在这道题里，等钻到 0.20 毫米再想起来补拍，那次最有用的机会已经过去了。</p>
+</div>
+<script defer src="/assets/js/moire-depth-resolution.js"></script>
