@@ -1,0 +1,200 @@
+#moire-hole {
+  --mh-ink: #19374b;
+  --mh-teal: #006b62;
+  --mh-orange: #ae3f16;
+  --mh-line: #c7deda;
+  --mh-grey: #47616e;
+}
+
+#moire-hole [hidden] { display: none; }
+#moire-hole figure {
+  display: block;
+  float: none;
+  width: 100%;
+  max-width: 760px;
+  margin: 1.45em auto;
+}
+
+#moire-hole .mh-panel, #moire-hole .mh-math {
+  color: var(--mh-ink);
+  padding: 20px 22px 16px;
+  border: 1px solid var(--mh-line);
+  border-radius: 7px;
+  background: #f3f8f7;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.55;
+}
+
+#moire-hole figcaption {
+  display: block;
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--mh-grey);
+  line-height: 1.75;
+}
+
+#moire-hole canvas, #moire-hole svg, #moire-hole .mh-fallback {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 4px;
+}
+
+#moire-hole .mh-fallback { max-width: 480px; margin: auto; }
+#moire-hole .mh-controls, #moire-hole .mh-turn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+}
+
+#moire-hole .mh-turn {
+  gap: 8px;
+  min-height: 38px;
+  margin: 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 16px;
+}
+
+#moire-hole .mh-turn input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--mh-teal);
+  cursor: pointer;
+}
+
+#moire-hole .mh-buttons {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid var(--mh-teal);
+  border-radius: 5px;
+  background: white;
+}
+
+#mh-check .mh-buttons { margin: auto; }
+#moire-hole button {
+  display: block;
+  margin: 0;
+  padding: 8px 18px;
+  min-height: 42px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--mh-teal);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+#moire-hole button + button { border-left: 1px solid var(--mh-line); }
+#moire-hole button:first-child { border-radius: 3px 0 0 3px; }
+#moire-hole button:last-child { border-radius: 0 3px 3px 0; }
+#moire-hole button:hover { background: #e0f1ec; }
+#moire-hole button[aria-pressed="true"] { background: var(--mh-teal); color: #fff; }
+#moire-hole :is(button, input, summary):focus-visible {
+  outline: 3px solid var(--mh-orange);
+  outline-offset: 3px;
+  z-index: 1;
+}
+
+#moire-hole .mh-views {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 18px;
+  margin: 20px 0;
+}
+
+#moire-hole svg {
+  fill: var(--mh-ink);
+  font: 17px "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+#moire-hole .mh-grid { stroke: #cbdcda; stroke-width: 1.2; }
+#moire-hole .mh-axis { stroke: #778e96; stroke-width: 1.5; fill: none; }
+#mh-upper polyline { fill: none; stroke: var(--mh-teal); stroke-width: 4.8; }
+#mh-upper circle { fill: white; stroke: var(--mh-teal); stroke-width: 2.4; }
+#mh-lower polyline { fill: none; stroke: var(--mh-orange); stroke-width: 2.5; stroke-dasharray: 6 4; }
+#mh-lower circle { fill: var(--mh-orange); stroke: white; stroke-width: 1; }
+
+#moire-hole .mh-results {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 12px 0;
+  border-block: 1px solid var(--mh-line);
+  font-size: 15px;
+  text-align: center;
+}
+
+#moire-hole .mh-results div + div { border-left: 1px solid var(--mh-line); }
+#moire-hole output { display: block; color: var(--mh-teal); font-weight: 650; }
+#moire-hole .mh-results output { font-size: 20px; margin-top: 3px; }
+#mh-walk .mh-results div:last-child output { color: var(--mh-orange); }
+
+#mh-walk .mh-results span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+#mh-walk .mh-results span::before { content: ""; width: 24px; border-top: 4px solid var(--mh-teal); }
+#mh-walk .mh-results div + div span::before { border-top: 3px dashed var(--mh-orange); }
+#moire-hole #mh-step { margin: 13px 0 0; text-align: center; font-size: 16px; }
+
+#moire-hole .mh-steps { max-width: 650px; margin: 1.4em auto; }
+#moire-hole table {
+  display: table;
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0;
+  color: var(--mh-ink);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+#moire-hole caption { margin: 0 0 8px; font-size: 14px; text-align: left; color: var(--mh-grey); }
+#moire-hole :is(td, th) { padding: 10px 4px; text-align: center; border: 1px solid var(--mh-line); }
+#moire-hole th { background: #edf6f4; color: var(--mh-ink); }
+#moire-hole .mh-missed { color: #9b350d; background: #fff0e6; font-weight: 650; }
+#moire-hole .mh-maps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3%;
+  margin: 17px 0;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+#moire-hole .mh-maps canvas { margin: 7px auto; }
+#moire-hole .mh-math { margin: 1.3em 0; padding: 13px 17px; }
+#moire-hole summary { cursor: pointer; font-weight: 600; color: var(--mh-teal); }
+#moire-hole .mh-math p { margin: 1em 0 0; font-size: .94em; line-height: 1.8; }
+
+@media (max-width: 760px) {
+  #moire-hole .mh-panel { padding: 15px 12px 12px; }
+  #moire-hole .mh-controls { gap: 5px 15px; }
+  #moire-hole button { padding: 8px 15px; font-size: 15px; }
+  #moire-hole .mh-turn { font-size: 15px; }
+  #moire-hole .mh-views { grid-template-columns: 1fr; max-width: 400px; margin: 10px auto; gap: 12px; }
+  #moire-hole .mh-results, #moire-hole #mh-step, #moire-hole .mh-maps { font-size: 14px; }
+  #moire-hole .mh-results output { font-size: 17px; }
+  #moire-hole table { font-size: 13px; }
+  #moire-hole :is(td, th) { padding: 8px 2px; }
+}
+
+@media (max-width: 385px) {
+  #moire-hole .mh-maps { font-size: 13px; gap: 2%; }
+  #moire-hole .mh-results { font-size: 13px; }
+  #moire-hole table { font-size: 12px; }
+  #moire-hole :is(td, th) { padding: 7px 1px; }
+  #moire-hole svg { font-size: 18px; }
+}

@@ -1,0 +1,127 @@
+---
+layout: single
+title: '云纹在孔边断了，怎么量出孔两侧的位移差？'
+permalink: /posts/moire-around-a-hole/
+date: 2026-12-29 10:00:00 +0800
+categories: [实验力学, 光学测量]
+tags:
+  - 三方向云纹干涉仪
+  - 钻孔法
+  - 相位展开
+  - 位移场
+  - 残余应力
+  - 绕孔取样
+mathjax: false
+excerpt: >-
+  <p>从小孔上方绕过去，算出 0.095 微米。从下方再绕一次，还是 0.095 微米。两条路完全吻合，怎么会一起漏掉两个周期？</p>
+  <img src="/images/moire-around-a-hole.png" alt="孔周水平云纹图，青色和橙色两条取样路径分别从孔的上方和下方连接 A、B">
+---
+
+<p>在金属板上钻个小孔，孔边的材料会因应力释放而移动一点。我们想知道，孔左边的 A 点和右边的 B 点，究竟离得更远了，还是靠得更近了？</p>
+
+<link rel="stylesheet" href="/assets/css/moire-around-a-hole.css">
+<div id="moire-hole" lang="zh-CN">
+<p><a href="/posts/moire-phase-shifting/">第二篇</a>里，我们从试件底边出发，沿一条直线逐点读相位，把每一步转过的角度加起来。今天沿 AB 走到一半，就走不下去了。光栅跟着那一小块金属一起被钻掉了，孔里没有读数。</p>
+<p>把手指放在 A 点，顺着孔的上沿绕到 B 点。再从 A 出发，换下沿走一遍。两次读数要是相同，你会在实验记录本上打个勾吗？</p>
+
+<h2>从两条路读到同一个数</h2>
+<p>把一块薄板沿水平和竖直方向均匀拉紧，保持远处的拉力，再在中间钻个通孔。下面是这次钻孔前后位移变化对应的模拟云纹。孔半径 1 毫米，A、B 都距孔心 2 毫米。我们只看水平光路，向右为正。青线和橙线标出了两条半圆路径，每个圆点都是一次取样的位置。</p>
+<p>先让试件保持原来的朝向，每条半圆分成 4 段。记下两条路的结果，再点“8 段”。</p>
+
+<figure id="mh-walk" class="mh-panel">
+  <img class="mh-fallback" src="/images/moire-around-a-hole.png" alt="从 A 到 B，青线绕过小孔上方，橙线绕过下方，两条路各分四段" width="1080" height="840">
+  <div class="mh-live" hidden>
+    <div class="mh-controls">
+      <div class="mh-buttons" role="group" aria-label="每条半圆分成几段">
+        <button type="button" data-steps="4" aria-pressed="true">4 段</button>
+        <button type="button" data-steps="8" aria-pressed="false">8 段</button>
+        <button type="button" data-steps="16" aria-pressed="false">16 段</button>
+      </div>
+      <label class="mh-turn"><input id="mh-spin" type="checkbox"> 叠加微小转动</label>
+    </div>
+    <div class="mh-views">
+      <canvas id="mh-field" width="1080" height="840" role="img" aria-label="孔周水平位移的模拟云纹和两条半圆取样线"></canvas>
+      <div>
+        <svg viewBox="0 0 360 254" role="img" aria-label="从 A 到 B 的累计周期数，青色实线为上路，橙色虚线为下路">
+          <text x="9" y="20">从 A 累计的周期数</text>
+          <g class="mh-grid"><path d="M42 40H334M42 76H334M42 112H334M42 184H334M42 220H334"/></g>
+          <path class="mh-axis" d="M42 40V220M42 148H334"/>
+          <g text-anchor="end">
+            <text x="32" y="46">3</text><text x="32" y="82">2</text><text x="32" y="118">1</text>
+            <text x="32" y="154">0</text><text x="32" y="190">−1</text><text x="32" y="226">−2</text>
+          </g>
+          <g text-anchor="middle"><text x="42" y="246">A</text><text x="188" y="246">半程</text><text x="334" y="246">B</text></g>
+          <g id="mh-upper"><polyline/><g></g></g>
+          <g id="mh-lower"><polyline/><g></g></g>
+        </svg>
+      </div>
+    </div>
+    <div class="mh-results" aria-live="polite" aria-atomic="true">
+      <div><span>走上方</span><output id="mh-top"></output></div>
+      <div><span>走下方</span><output id="mh-bottom"></output></div>
+    </div>
+    <p id="mh-step"></p>
+  </div>
+  <figcaption>左端 A 为起点，右端 B 为终点。背景显示一次模拟曝光，计算用的是四步相移得到的相位。两条曲线重合时，橙色虚线叠在青色实线上。正值表示 B 相对 A 向右移。</figcaption>
+</figure>
+
+<p>分成 4 段，上下两路都说两点间距增加了 <strong>0.095 微米</strong>。分成 8 段，两路又都说增加了 <strong>0.929 微米</strong>。再加密到 16 段，结果仍是后一个数。上下两路每次都能互相印证，差别出在哪一步？</p>
+
+<h2>丢掉的两圈，恰好在中间两步</h2>
+<p>沿用<a href="/posts/how-three-direction-moire-works/">第一篇的光栅</a>，每毫米 1200 线。一个明暗周期对应半个栅距，也就是 5/12 微米。<a href="https://doi.org/10.3390/s21144894">这个换算关系</a>给了我们一把尺子，可相机读到的相位每转一圈就回到原位。</p>
+<p>拿上方路径做一次慢动作回放。因为位移场是我们设定的，可以把每一步的真实变化写在第一行，再看程序只凭相邻两个点的相位，会怎样选取最短的转角。</p>
+<div class="mh-steps">
+  <table>
+    <caption>上半圆分为 4 段，单位为周期</caption>
+    <thead><tr><th scope="col">从 A 出发</th><th scope="col">第 1 步</th><th scope="col">第 2 步</th><th scope="col">第 3 步</th><th scope="col">第 4 步</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">实际变化</th><td>+0.326</td><td>+0.788</td><td>+0.788</td><td>+0.326</td></tr>
+      <tr><th scope="row">读出的变化</th><td>+0.326</td><td class="mh-missed">−0.212</td><td class="mh-missed">−0.212</td><td>+0.326</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>第二步，向前走 0.788 圈和向后退 0.212 圈，指针会停在同一个位置。程序选了较近的后者，少算整整一圈。第三步又少算一圈。合起来恰好少了 2 × 5/12 ≈ <strong>0.833 微米</strong>。表内和图中各自取了近似值，实际计算用的是未舍入的数。</p>
+<p>为什么下方也错得一模一样？在这块向四周均匀受拉的板上，关于水平中线对称的两点，水平位移相同。把上面一排测点翻到下面，交给程序的恰好是同一串数。</p>
+
+<h2>试件转了一点，为什么还得多取几个点？</h2>
+<p>把上面的图切回“8 段”，勾选“叠加微小转动”。试件绕孔心逆时针转了 250 微弧度，约 0.014°。这次两条曲线在半路分开了，到 B 点又一起落在 <strong>−0.738 微米</strong>。连两点是靠近还是分开，都判反了。</p>
+<p><a href="/posts/moire-rotation-and-shear/">上一篇</a>里我们转过一张卡片。整张卡片一起转，A、B 的间距当然不会变。这里 A、B 都在水平中线上，微小转动给两点带来的水平位移在一阶近似下都是零。可绕行时经过的点离开了中线，转动会让上方的点往左走，下方的点往右走。</p>
+<p>两条曲线为什么还能一起算错？想象把上半圆连同箭头绕孔心转 180°。每个点的水平位移都变了号，起点和终点也交换了。重新从 A 走向 B，两个负号抵消，上下两路每一步的变化量正好倒序排列。哪一步会漏圈也跟着倒了个次序，总数却一样。</p>
+<p>原来每步最多变化 0.426 圈，转动叠加后，最急的一步变成了 0.631 圈。<a href="https://doi.org/10.1364/AO.21.002470">逐点相位展开</a>要靠相邻测点间真实变化的绝对值小于半圈，才能在无噪声时按最短转角接对。改成 16 段，最大一步降到 0.320 圈，两条曲线从不同方向回到同一个正确终点。</p>
+<p>所以，测点要布多密，得看途中变化最快的那一段。只看 A 和 B 相差多少，会漏掉绕行时多走的路。</p>
+
+<h2>第三路光能看出漏了圈吗？</h2>
+<p>回到没有额外转动的情形。把三方向云纹干涉仪的水平、竖直和 45° 光路都打开。每一路都从同一个 A 出发，沿同一条上半圆读到 B。试着切换下面两档，比较两种办法得到的斜向位移差。</p>
+<figure id="mh-check" class="mh-panel" hidden>
+  <div class="mh-buttons" role="group" aria-label="三路同时改变上半圆取样间隔">
+    <button type="button" data-check="4" aria-pressed="true">分 4 段</button>
+    <button type="button" data-check="8" aria-pressed="false">分 8 段</button>
+  </div>
+  <div class="mh-maps">
+    <div>水平 0°<canvas width="440" height="440" aria-label="水平通道的云纹与上半圆取样点"></canvas><output></output></div>
+    <div>斜向 45°<canvas width="440" height="440" aria-label="斜向通道的云纹与上半圆取样点"></canvas><output></output></div>
+    <div>竖直 90°<canvas width="440" height="440" aria-label="竖直通道的云纹与上半圆取样点"></canvas><output></output></div>
+  </div>
+  <div class="mh-results" aria-live="polite" aria-atomic="true">
+    <div><span>用水平和竖直推算</span><output id="mh-projected"></output></div>
+    <div><span>沿 45° 光路读出</span><output id="mh-measured"></output></div>
+  </div>
+  <figcaption>单独重做一次无转动的模拟。三幅图中的 A、B 都在同一条水平线上，变的是光路测量的方向。</figcaption>
+</figure>
+<p>把水平位移差和竖直位移差相加，再除以 √2，就得到这对点沿 45° 方向的位移差。只分 4 段时，前两路推算出 +0.067 微米，斜向光路却读出 −0.177 微米。两边连符号都不同，足以提醒我们回去检查取样。分成 8 段，两边都得到 +0.657 微米。</p>
+<p>这一次，换个方向量，发现了换条路走没能发现的错误。至于三路读数也会一起偏移的情形，可以看<a href="/posts/moire-closure-and-hole-drilling/">三方向相位闭合与钻孔残余应力反演偏差</a>里的光路算例。</p>
+
+<details class="mh-math">
+  <summary>复算这组云纹，0.929 微米从哪里来？</summary>
+  <p>取理想无限大、均匀各向同性的线弹性薄板，在平面应力条件下保持两个方向相同的远场拉应力 σ = 50 MPa。弹性模量 E = 70 GPa，泊松比 ν = 0.30。钻一个半径 a = 1 毫米的通孔，取钻后减钻前的位移变化。</p>
+  <p>将<a href="https://web.mit.edu/course/3/3.11/www/modules/airy.pdf#page=5">圆孔的 Kirsch 解</a>沿两个正交方向叠加。距孔心 r 处，径向应力变化为 −σa²/r²，环向应力变化为 +σa²/r²。由环向应变变化等于径向位移除以 r，得到向外的径向位移 <strong>uᵣ = (1 + ν)σa²/(Er)</strong>。</p>
+  <p>取 r = 2 毫米，A 向左、B 向右各移动约 0.4643 微米，水平位移差为 0.9286 微米。两个测点原本相距 4 毫米，孔径只有 2 毫米。这里量的是测点间距的变化。</p>
+  <p>孔心为原点，x 向右，y 向上。叠加逆时针微小转角 ω 后，水平位移为 uᵣ x/r − ωy，竖直位移为 uᵣ y/r + ωx。算出各方向投影后除以半个栅距，得到带符号的周期数 N。四幅理想相移图的灰度为 128 + 100 cos(2πN + δ)，δ 依次取 0、π/2、π、3π/2。程序用四次曝光求相位，再把相邻点间的最短相位差逐步累加，忽略噪声和灰度量化误差。</p>
+</details>
+
+<h2>回到实验台，孔里那段空白怎么办？</h2>
+<p>课题组用三方向云纹干涉仪研究过<a href="https://doi.org/10.1080/09500340.2018.1506519">铝板增量钻孔时的应力释放</a>。实验里，孔是逐步钻深的。要从释放位移推回原来的残余应力，还要用与孔深、板厚等条件相符的标定系数。<a href="https://doi.org/10.1080/02670836.2016.1157283">一项针对 1 毫米厚铝板的研究</a>专门比较了不同板厚标定带来的差异。上面的通孔算例用来检查读图这一步。</p>
+<p>处理这类照片时，我会先把孔和看不清条纹的区域标出来，保留空白。只要 A 和 B 之间还有一条能连续读数的路，就可以绕过去。要是两道缺测带把两边彻底隔开，单靠这幅包裹相位图，两边相差的整圈数就无法唯一确定。这时需要额外的参考，例如钻孔过程中连续记录的中间状态。</p>
+<p>再看开头那两条路。要在记录本上打勾，我会先在变化最快的地方补几个测点，看看从 A 走到 B，数出来的圈数还会不会变。</p>
+</div>
+<script defer src="/assets/js/moire-around-a-hole.js"></script>
