@@ -1,0 +1,188 @@
+#moire-zero {
+  --mz-ink: #19374b;
+  --mz-teal: #006b62;
+  --mz-orange: #a63f16;
+  --mz-rule: #c7deda;
+  --mz-grey: #48616e;
+}
+
+#moire-zero [hidden] { display: none; }
+#moire-zero figure {
+  display: block;
+  float: none;
+  width: 100%;
+  max-width: 710px;
+  margin: 1.45em auto;
+}
+
+#moire-zero .mz-section img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+
+#moire-zero figcaption {
+  display: block;
+  margin: 12px 0 0;
+  color: var(--mz-grey);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+
+#moire-zero table {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  color: var(--mz-ink);
+}
+
+
+#moire-zero :is(td, th) { padding: 10px 4px; text-align: center; border: 1px solid var(--mz-rule); }
+#moire-zero th { background: #edf6f4; color: var(--mz-ink); }
+
+#moire-zero .mz-panel, #moire-zero .mz-math {
+  color: var(--mz-ink);
+  padding: 20px 22px 16px;
+  border: 1px solid var(--mz-rule);
+  border-radius: 7px;
+  background: #f3f8f7;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.55;
+}
+
+#moire-zero .mz-options {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin: auto;
+  border: 1px solid var(--mz-teal);
+  border-radius: 5px;
+  background: white;
+}
+
+#moire-zero button {
+  display: block;
+  min-height: 42px;
+  margin: 0;
+  padding: 8px 17px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: var(--mz-teal);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+#moire-zero button + button { border-left: 1px solid var(--mz-rule); }
+#moire-zero button:first-child { border-radius: 3px 0 0 3px; }
+#moire-zero button:last-child { border-radius: 0 3px 3px 0; }
+#moire-zero button:hover { background: #e0f1ec; }
+#moire-zero button[aria-pressed="true"] { background: var(--mz-teal); color: white; }
+
+#moire-zero :is(button, input, summary):focus-visible {
+  outline: 3px solid var(--mz-orange);
+  outline-offset: 3px;
+  z-index: 1;
+}
+
+#moire-zero .mz-panel, #moire-zero .mz-math { font-size: 16px; }
+#moire-zero .mz-math { margin: 1.4em 0; padding: 14px 18px; }
+#moire-zero summary { cursor: pointer; color: var(--mz-teal); font-weight: bold; }
+#moire-zero .mz-math p { margin: 1em 0 0; line-height: 1.85; font-size: inherit; }
+#moire-zero .mz-eqs {
+  max-width: 500px;
+  margin: 1.35em auto;
+  padding: 6px 18px;
+  border-left: 4px solid var(--mz-teal);
+  background: #f3f8f7;
+  color: var(--mz-ink);
+  font-size: 17px;
+}
+#moire-zero .mz-eqs div { display: grid; align-items: baseline; grid-template-columns: 33% 1fr; padding: 9px 0; }
+#moire-zero .mz-eqs span { color: var(--mz-grey); font-size: 0.92em; }
+#moire-zero .mz-eqs div + div { border-top: 1px solid var(--mz-rule); }
+#moire-zero .mz-math { overflow-wrap: anywhere; }
+#moire-zero .mz-line, #moire-zero .mz-scale, #moire-zero .mz-axis {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+#moire-zero .mz-line label { margin: 0; font-size: 1em; color: var(--mz-ink); }
+#moire-zero #mz-position { font-weight: bold; font-size: 1.13em; color: var(--mz-orange); }
+#moire-zero input[type="range"] {
+  display: block;
+  width: 100%;
+  height: 32px;
+  margin: 3px 0 0;
+  padding: 0;
+  cursor: pointer;
+  accent-color: var(--mz-teal);
+}
+#moire-zero .mz-scale, #moire-zero .mz-axis {
+  color: var(--mz-grey);
+  font-size: 14px;
+}
+#moire-zero .mz-options { margin: 12px auto 16px; }
+#moire-zero table { background: white; table-layout: fixed; }
+#moire-zero .mz-grid :is(th,td) { padding: 8px 3px; }
+#moire-zero .mz-grid th[scope="row"] { background: #f9fbfa; font-weight: normal; }
+#moire-zero .mz-plot { margin: 18px auto; }
+#moire-zero .mz-axis { margin: 0 4.1em 4px 5em; font-size: inherit; }
+#moire-zero .mz-axis span { font-size: .87em; }
+#moire-zero .mz-row { display: grid; grid-template-columns: 5em 1fr 4.1em; align-items: center; }
+#moire-zero .mz-track { display: flex; align-items: center; position: relative; height: 38px; background: #e0eae9; }
+#moire-zero .mz-row + .mz-row .mz-track { border-top: 2px solid #f3f8f7; }
+#moire-zero .mz-track::after {
+  position: absolute;
+  content: "";
+  inset: 0 auto 0 50%;
+  border-left: 2px solid #536a77;
+}
+#moire-zero .mz-track span { position: absolute; height: 58%; background: var(--mz-teal); }
+#moire-zero .mz-row output { text-align: right; color: var(--mz-teal); font-weight: bold; font-size: 1.08em; }
+#moire-zero .mz-above .mz-track span { background: var(--mz-orange); }
+#moire-zero .mz-above output { color: var(--mz-orange); }
+#moire-zero .mz-result, #moire-zero .mz-calc {
+  border-radius: 5px;
+  background: white;
+  padding: 12px;
+  text-align: center;
+  font-weight: bold;
+}
+#moire-zero .mz-heading { text-align: center; font-weight: bold; }
+#moire-zero .mz-frames {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  align-items: center;
+  margin: 3px 0 12px;
+  border-bottom: 1px solid var(--mz-rule);
+  padding-bottom: 12px;
+}
+#moire-zero .mz-frames div span { display: block; color: var(--mz-grey); font-size: .95em; font-weight: normal; }
+#moire-zero .mz-frames strong { display: block; margin-top: 2px; color: var(--mz-teal); font-size: 1.35em; }
+#moire-zero #mz-diff { color: var(--mz-orange); }
+@media (max-width: 580px) {
+  #moire-zero .mz-panel, #moire-zero .mz-math { padding: 14px 10px; font-size: 15px; }
+  #moire-zero button { padding: 8px 12px; font-size: 15px; }
+  #moire-zero .mz-eqs { padding: 5px 10px; font-size: 15px; }
+  #moire-zero .mz-eqs div { grid-template-columns: 29% 1fr; }
+  #moire-zero .mz-axis { margin: 0 3.2em 3px 3.8em; }
+  #moire-zero .mz-row { grid-template-columns: 3.8em 1fr 3.2em; }
+  #moire-zero .mz-grid, #moire-zero .mz-result { font-size: 14px; }
+  #moire-zero .mz-result, #moire-zero .mz-calc { padding: 11px 4px; }
+  #moire-zero .mz-frames strong { font-size: 1.1em; }
+}
+@media (max-width: 365px) {
+  #moire-zero button { font-size: 14px; padding: 8px; }
+  #moire-zero .mz-panel, #moire-zero .mz-eqs { font-size: 14px; }
+  #moire-zero .mz-grid { font-size: 13px; }
+  #moire-zero .mz-frames strong { font-size: 1.05em; }
+}
