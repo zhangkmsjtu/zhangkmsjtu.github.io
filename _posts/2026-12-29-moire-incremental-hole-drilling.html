@@ -1,0 +1,148 @@
+---
+layout: single
+title: '又钻了 0.10 毫米，云纹读数没变，这层应力为零吗？'
+permalink: /posts/moire-incremental-hole-drilling/
+date: 2026-12-29 15:28:00 +0800
+categories: [实验力学, 光学测量]
+tags:
+  - 三方向云纹干涉仪
+  - 增量钻孔法
+  - 残余应力
+  - 分层标定
+  - 应力反演
+mathjax: false
+excerpt: >-
+  <p>小孔从 0.10 毫米加深到 0.20 毫米，孔两侧的测点间距两次都比钻前多了 120 纳米。为什么这恰好可能是第二层受压的证据？</p>
+  <img src="/images/moire-incremental-hole-drilling.svg" alt="同一个盲孔钻到两个深度，A、B 间距相对钻前均增加 120 纳米">
+---
+
+<p>如果在实验记录本上连续写了两次“+120 纳米”，我会先看一眼钻头。它刚才真的往下走了吗？</p>
+
+<link rel="stylesheet" href="/assets/css/moire-incremental-hole-drilling.css">
+<div id="moire-depth" lang="zh-CN">
+<p>沿用<a href="/posts/moire-around-a-hole/">上一篇绕孔读云纹</a>的两个测点。A 在孔左侧，B 在孔右侧，都离孔心 2 毫米。这次钻一个直径 2 毫米的盲孔，钻头停在板内。每次停钻，都用三方向云纹干涉仪量一次表面位移。</p>
+<p>先看水平光路。钻到 0.10 毫米，A、B 的间距比钻前增加了 120 纳米。确认孔深又增加了 0.10 毫米，重新拍图、解相位，读数仍然是 120 纳米。</p>
+
+<figure class="md-section">
+  <img src="/images/moire-incremental-hole-drilling.svg" width="760" height="380" alt="剖面示意，浅孔只穿过第一层，深孔穿过两层，表面 A、B 间距的累计变化相同">
+  <figcaption>同一个孔的两次停钻。青色、橙色分别标出两个深度区间，厚度方向放大。两次读数都以钻孔前为零点。本文数值来自两层教学模型。</figcaption>
+</figure>
+
+<p>现在要给第二层填一个应力值。两次相减是零，填“零”合适吗？</p>
+
+<h2>先试试第二层真的没有应力会怎样</h2>
+<p>设第一层原来受拉，拉应力为 60 兆帕。我们先把第二层的应力设为零，再钻第二步。第一层的那圈孔壁还在，可它下方原来连着的一部分金属已经被钻走了。孔周材料受到的约束变了，表面那两个点就有可能继续移动。</p>
+<p>Wu、Lu 和 Han 在一篇<a href="https://terpconnect.umd.edu/~bthan/paper/Residual/1998%20Wu%20-%20Residual%20stress%20part%201%20theory.pdf#page=4">云纹干涉与增量钻孔研究</a>里专门做过这个比较。看论文图 4 和图 5，在有限元模型中，给第一层孔壁施加同样的压力，只改变下方的孔深，算出的表面位移就变了。图 6 则单独计算了第二层孔壁受压时的响应。</p>
+<p>我们把孔附近的材料按深度分成两层，每层 0.10 毫米。假定钻孔前每层内的应力均匀，面内各方向正应力相同，拉为正、压为负。钻孔时材料保持线弹性，两层对读数的贡献可以相加。</p>
+<p>下表的系数是为了便于心算而选取的整数，实际实验需要按试件、孔形和测点位置另行标定。</p>
+
+<div class="md-table">
+  <table>
+    <caption>某一层原有 1 MPa 拉应力，能使 AB 间距增加多少？</caption>
+    <thead><tr><th scope="col">当前孔深</th><th scope="col">第一层贡献</th><th scope="col">第二层贡献</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">0.10 mm</th><td>2 nm</td><td>尚未钻到</td></tr>
+      <tr><th scope="row">0.20 mm</th><td>3 nm</td><td>1 nm</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>顺着第一层那一列往下读。浅孔时，60 兆帕的拉应力让 AB 增长 2 × 60 = 120 纳米。孔加深后，第一层原有应力对间距的贡献变成了 3 × 60 = 180 纳米。<strong>即使第二层应力为零，这一步也该多出 60 纳米。</strong></p>
+
+<h2>哪一种应力能把这 60 纳米抵消？</h2>
+<p>先看下图中虚线标出的第一次读数。试试让第二层受拉，再改为受压，看看最后一条横条什么时候刚好退回虚线。</p>
+
+<figure class="md-panel" id="md-forward" hidden aria-label="设定第二层的应力，比较两次停钻时的累计间距变化">
+  <div class="md-options" role="group" aria-label="选择第二层原有应力">
+    <button type="button" data-stress="60" aria-pressed="false">拉 60 MPa</button>
+    <button type="button" data-stress="0" aria-pressed="true">零应力</button>
+    <button type="button" data-stress="-60" aria-pressed="false">压 60 MPa</button>
+  </div>
+  <svg viewBox="0 0 546 272" role="img" aria-label="第一次累计 120 纳米，钻深后第一层贡献 180 纳米，第二层的贡献与它相加得到最终读数">
+    <g class="md-axis"><path d="M132 22V222H500M224 22V222M408 22V222M500 22V222"/></g>
+    <path class="md-reference" d="M316 12V224"/>
+    <g text-anchor="end">
+      <text x="117" y="45">第一次</text>
+      <text x="117" y="96">浅层贡献</text>
+      <text x="117" y="147">深层贡献</text>
+      <text x="117" y="198">最终读数</text>
+    </g>
+    <rect x="132" y="22" width="184" height="32" rx="3" fill="#456679"/>
+    <rect x="132" y="73" width="276" height="32" rx="3" fill="#00746b"/>
+    <g class="md-light">
+      <text x="224" y="45">120</text>
+      <text x="270" y="96">180</text>
+    </g>
+    <path id="md-change" fill="#ae4117"/>
+    <text id="md-added" x="408" y="147" text-anchor="middle"></text>
+    <rect id="md-total" x="132" y="175" width="276" height="32" rx="3" fill="#193850"/>
+    <text id="md-total-label" class="md-light" x="270" y="198"></text>
+    <g text-anchor="middle" class="md-ticks">
+      <text x="132" y="250">0</text><text x="224" y="250">60</text><text x="316" y="250">120</text>
+      <text x="408" y="250">180</text><text x="500" y="250">240</text>
+    </g>
+    <text x="117" y="250" text-anchor="end" class="md-ticks">纳米</text>
+  </svg>
+  <output id="md-reading" aria-live="polite"></output>
+  <figcaption>第一层钻孔前的拉应力固定为 60 MPa。中间两行分别表示孔深达到 0.20 毫米时两层的贡献。虚线标出第一次的 120 纳米。</figcaption>
+</figure>
+
+<p>开头那两次相同的读数，恰好出现在<strong>第二层受压 60 兆帕</strong>的时候。孔加深使第一层多贡献了 60 纳米，第二层贡献了负 60 纳米。两项加起来，AB 的间距没再变。</p>
+<p>这里相同的是一对测点的间距。换一对离孔更远的点，两层各自的影响会随位置改变，刚才的抵消就未必成立。</p>
+
+<h2>有三路光，能省掉第一次停钻吗？</h2>
+<p>把第一步的记录暂时盖住，只留最终的 120 纳米。假如第一层受拉 40 兆帕，它自己就能贡献 3 × 40 = 120 纳米，第二层可以没有应力。假如第一层只受拉 20 兆帕，剩下的 60 纳米就要由第二层受拉来补足。</p>
+<p>下面把最终读数锁定在 120 纳米。拖动滑块，看看第一次停钻留下的一个数，怎样改变我们对两层应力的判断。</p>
+
+<figure class="md-panel" id="md-inverse" hidden aria-label="固定最终读数，调整第一次读数，反算两个深度区间内的应力">
+  <div class="md-controls">
+    <label for="md-first">第一次读数</label>
+    <output id="md-first-label" for="md-first"></output>
+    <input type="range" id="md-first" min="20" max="140" step="2" value="120">
+    <div class="md-ends"><span>20 nm</span><span>最终固定为 120 nm</span><span>140 nm</span></div>
+  </div>
+  <div class="md-options" role="group" aria-label="选择第一次测量结果">
+    <button type="button" data-first="40" aria-pressed="false">40 nm</button>
+    <button type="button" data-first="80" aria-pressed="false">80 nm</button>
+    <button type="button" data-first="120" aria-pressed="true">120 nm</button>
+    <button type="button" data-first="130" aria-pressed="false">130 nm</button>
+  </div>
+  <div class="md-profile">
+    <div class="md-key"><span>受压</span><span>0</span><span>受拉</span></div>
+    <div class="md-layer">
+      <div>第一层 <small>0–0.10 mm</small></div>
+      <div class="md-track"><span></span></div>
+      <output for="md-first"></output>
+    </div>
+    <div class="md-layer">
+      <div>第二层 <small>0.10–0.20 mm</small></div>
+      <div class="md-track"><span></span></div>
+      <output for="md-first"></output>
+    </div>
+  </div>
+  <figcaption>横条给出钻孔前各层的应力。向左为压应力，向右为拉应力。每一组结果都能得到相同的最终读数。</figcaption>
+</figure>
+
+<p>那<a href="/posts/how-three-direction-moire-works/">多量一次 45°</a> 呢？仍然盯住同一对水平排列的 A、B。在这个轴对称算例中，两点只有径向位移，最终的水平位移差为 120 纳米，竖直位移差为零。斜向光路会读到 120 ÷ √2 ≈ 84.9 纳米。上面每一组应力分布都满足这三个数。</p>
+<p>三个方向让我们从不同角度看同一对点怎样移动。再钻一步，孔的几何形状变了，浅层和深层对读数的影响也随之改变。正是这次改变，让我们有机会把两层的贡献分开。</p>
+
+<details class="md-math">
+  <summary>把两次读数写成方程，顺便算一算误差</summary>
+  <p>记两层应力为 σ₁、σ₂，单位为 MPa。两次相对钻前的间距变化为 D₁、D₂，单位为 nm。按表中系数，有</p>
+  <p class="md-equations">D₁ = 2σ₁<br>D₂ = 3σ₁ + σ₂</p>
+  <p>先由第一行求 σ₁，再代入第二行，得到</p>
+  <p class="md-equations">σ₁ = D₁ / 2<br>σ₂ = D₂ − 1.5D₁</p>
+  <p>若改用两次之差，第二行就变成 D₂ − D₁ = σ₁ + σ₂。用差值也能反算，前提是把第一层贡献的变化一起算进去。</p>
+  <p>沿用每毫米 1200 线的试件光栅，正、负一级衍射光干涉时，<a href="https://doi.org/10.3390/s21144894">每周期对应半个栅距</a>。120 纳米对应 0.288 个周期，也就是 103.68°。这里的相位变化量来自两个点各自相对钻前的相位变化之差。读数前要像<a href="/posts/moire-phase-shifting/">第二篇</a>那样判明正负、处理整圈，再像<a href="/posts/moire-rotation-and-shear/">第三篇</a>那样核对方向和姿态。</p>
+</details>
+
+<h2>第一次读数多了 10 纳米，误差落在哪一层？</h2>
+<p>回到滑块，先点 120 nm，再点 130 nm。只让第一次读数偏大 10 纳米，最终读数仍然准确。第一层从 +60 变为 +65 兆帕，第二层却从 −60 变为 −75 兆帕。</p>
+<p>原因就在第二步的扣除量。把第一层多估了 5 兆帕，到深孔那一步，就会给第一层多算 3 × 5 = 15 纳米。为了凑回实测的 120 纳米，第二层只好再往受压的方向多算 15 兆帕。这也是<a href="https://doi.org/10.1115/1.2805924">增量钻孔误差分析</a>要追踪不同深度读数怎样相互影响的原因。</p>
+
+<h2>实验室里的这张表从哪里来？</h2>
+<p>实际分析会用孔周许多位置的位移。给定孔深、孔径、材料和板厚，可以在有限元模型里逐层施加单位载荷，算出每一层对各个测点的影响。把这些系数按孔深和所在层排起来，就是标定矩阵。课题组在 <a href="https://doi.org/10.1007/s40799-016-0008-x"><em>Experimental Techniques</em> 上的研究</a>讨论了如何把离散标定结果写成可按钻孔深度取值的公式。</p>
+<p>板厚也得记在实验记录里。课题组曾用<a href="https://doi.org/10.1080/02670836.2016.1157283">三方向云纹干涉仪测量 1 毫米厚铝板</a>，比较按这块薄板标定的系数和厚板通用系数给出的主应力结果。换了板厚，同样深的小孔下面还剩多少材料，差别就出来了。</p>
+<p>再翻回开头那页记录本。要是只抄走最后一个“+120 纳米”，第二层受拉、受压、应力为零，三种解释都说得通。把前一个看似重复的“+120 纳米”也留下来，才算出了那个负号。</p>
+</div>
+<script defer src="/assets/js/moire-incremental-hole-drilling.js"></script>
