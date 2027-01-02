@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="408" viewBox="0 0 780 408" role="img" aria-labelledby="title desc">
+  <title id="title">板厚不变，换三种应变花</title>
+  <desc id="desc">同一块三毫米铝板，孔径分别为一、二、四毫米。栅圆直径由 2.57 增至 10.26 毫米，板厚与栅圆直径之比从 1.167 降至 0.292。</desc>
+  <defs>
+    <g id="grid" transform="translate(102.6 0)">
+      <rect x="-17" y="-19" width="34" height="38" rx="3" fill="#fff9ed" stroke="#9d4d23" stroke-width="2"/>
+      <path d="M-20 -11H11V-6H-11V-1H11V4H-11V9H11V14H-20" fill="none" stroke-width="2.6" stroke="#a14a21" stroke-linejoin="round"/>
+    </g>
+  </defs>
+  <rect width="780" height="408" rx="12" fill="#f1f7f6"/>
+  <path d="M0 57V12Q0 0 12 0H768Q780 0 780 12V57Z" fill="#19374b"/>
+  <path d="M260 77V387M520 77V387" stroke="#c5dcd8" stroke-width="1.5"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle">
+    <text x="390" y="38" fill="#fff" font-size="26" font-weight="bold">同一块试片　板厚 W = 3.00 mm</text>
+    <g transform="translate(130 183)">
+      <circle r="25.7" fill="none" stroke="#007267" stroke-width="2.6" stroke-dasharray="6 5"/>
+      <circle r="10" fill="#244256"/>
+      <path d="M-6 0H6M0 -6V6" stroke="#e8f1f0" stroke-width="1.5"/>
+      <g transform="scale(0.25049)">
+        <use href="#grid" transform="rotate(0)"/>
+        <use href="#grid" transform="rotate(135)"/>
+        <use href="#grid" transform="rotate(270)"/>
+      </g>
+      <text y="145" font-size="23" fill="#19374b">D = 2.57 mm</text>
+      <text y="195" font-size="25" font-weight="bold" fill="#006b62">1.167 · 厚件</text>
+    </g>
+    <g transform="translate(390 183)">
+      <circle r="51.3" fill="none" stroke="#007267" stroke-width="2.6" stroke-dasharray="6 5"/>
+      <circle r="20" fill="#244256"/>
+      <path d="M-6 0H6M0 -6V6" stroke="#e8f1f0" stroke-width="1.5"/>
+      <g transform="scale(0.50000)">
+        <use href="#grid" transform="rotate(0)"/>
+        <use href="#grid" transform="rotate(135)"/>
+        <use href="#grid" transform="rotate(270)"/>
+      </g>
+      <text y="145" font-size="23" fill="#19374b">D = 5.13 mm</text>
+      <text y="195" font-size="25" font-weight="bold" fill="#a63f16">0.585 · 中间厚度</text>
+    </g>
+    <g transform="translate(650 183)">
+      <circle r="102.6" fill="none" stroke="#007267" stroke-width="2.6" stroke-dasharray="6 5"/>
+      <circle r="40" fill="#244256"/>
+      <path d="M-6 0H6M0 -6V6" stroke="#e8f1f0" stroke-width="1.5"/>
+      <g transform="scale(1.00000)">
+        <use href="#grid" transform="rotate(0)"/>
+        <use href="#grid" transform="rotate(135)"/>
+        <use href="#grid" transform="rotate(270)"/>
+      </g>
+      <text y="145" font-size="23" fill="#19374b">D = 10.26 mm</text>
+      <text y="195" font-size="25" font-weight="bold" fill="#a63f16">0.292 · 中间厚度</text>
+    </g>
+  </g>
+</svg>

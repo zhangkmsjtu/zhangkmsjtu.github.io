@@ -1,0 +1,121 @@
+---
+layout: single
+title: '钻孔测残余应力，3 毫米的铝板算厚板吗？'
+permalink: /posts/moire-finite-thickness/
+date: 2027-01-02 18:00:00 +0800
+categories: [实验力学, 光学测量]
+tags:
+  - 三方向云纹干涉仪
+  - 增量钻孔法
+  - 有限厚度
+  - 薄壁构件
+  - 残余应力
+mathjax: false
+excerpt: >-
+  <p>同一块 3 毫米厚的铝板，换三套应变花和配套钻孔尺寸，读出的应变差了不少，反算出的应力却很接近。反过来，把板切薄，算出来的应力几乎不变，反倒值得警惕。</p>
+  <img src="/images/moire-finite-thickness.svg" alt="一块 3 毫米厚的试片，三种栅圆直径，两种厚度分类">
+---
+
+<p>如果实验记录上只写着“铝板，厚 3 毫米”，下一栏要勾选“厚件”还是“薄件”，我会先空着。还差一个尺寸，得从应变花的包装盒上找。</p>
+
+<link rel="stylesheet" href="/assets/css/moire-finite-thickness.css">
+<div id="moire-finite" lang="zh-CN">
+<p><a href="/posts/moire-depth-zero/">上一篇</a>我们追着钻头问，刀架走了 50 微米，孔到底有多深？这次先把钻头停在原处，看看孔边量应变的那几个小栅，离孔心到底有多远。</p>
+<p>Lakey 和 Hill 在 2024 年的<a href="https://link.springer.com/article/10.1007/s11340-024-01107-4">一篇《Experimental Mechanics》论文</a>里做了一组很有意思的对照。他们拿同一块 3 毫米厚的喷丸铝合金试片，在不同位置用三种规格的应变花钻孔。看图 6(b)，三组纵向释放应变明显分开。再翻到图 23，把应变换算成残余应力，几条曲线却靠到了一起。</p>
+<p>这两张图之间，藏着一个很容易填错的尺寸。</p>
+
+<figure class="mf-hero">
+  <img src="/images/moire-finite-thickness.svg" width="780" height="408" alt="同一块 3 毫米厚的 D 号试片，栅圆直径分别为 2.57、5.13 和 10.26 毫米，厚径比分别为 1.167、0.585 和 0.292。第一组属厚件，其余两组属中间厚度件。">
+  <figcaption>按论文图 6(b)、图 23 的三组尺寸重画。深色圆是孔，虚线圆经过三个敏感栅的中心。孔和栅圆按同一比例绘制，栅形和方位为示意。</figcaption>
+</figure>
+
+<h2>分母里的直径，量的是哪个圆？</h2>
+<p>先看中间这组。板厚 3 毫米，孔径 2 毫米。拿 3 除以 2，得到 1.5。要是据此选了厚件算法，后面的计算即使一步也没错，一开始就选错了模型。</p>
+<p>论文采用 ASTM E837-20 的应变花钻孔法。它用板厚 <em>W</em> 除以<strong>应变花栅圆直径 <em>D</em></strong> 来分档。在这套方法里，<em>W/D</em> 大于 0.60 归入厚件，小于 0.25 归入薄件，两者之间是中间厚度件。中间这组的栅圆直径是 5.13 毫米，3 ÷ 5.13 ≈ <strong>0.585</strong>，刚好落在厚件界线下方。</p>
+<p>把栅圆换小，试片背面到测量区的距离相对于栅圆尺寸就变大了。此时再增加板厚，对应变读数的影响已经很小，厚件近似才有了依据。试片本身一微米也没有变厚。</p>
+
+<details class="mf-check">
+  <summary>厚度是怎样进入反算的？</summary>
+  <p>沿用<a href="/posts/moire-depth-resolution/">第六篇</a>的分层写法，先只看一种应力分量。钻到第 j 步，释放应变可以写成各层贡献之和，ε<sub>j</sub> = Σ K<sub>jk</sub> σ<sub>k</sub>，求和从第 1 层到第 j 层。K<sub>jk</sub> 表示第 k 层有单位应力时，钻到第 j 步能在栅上读到多少应变。</p>
+  <p>薄片背面是自由表面，钻孔释放应力时薄片还可以弯曲。这会改变各层对栅区应变的贡献。要改的是每一步、每一层的响应系数。把最后的应力曲线统一乘上一个系数，通常补不回来。</p>
+</details>
+
+<figure class="mf-card" id="mf-scale" hidden>
+  <div class="mf-prompt">先选试片厚度 <em>W</em>，再换栅圆直径 <em>D</em></div>
+  <div class="mf-options" role="group" aria-label="试片名义厚度">
+    <button type="button" data-sample="D" aria-pressed="true">D 片 · 3.00 mm</button>
+    <button type="button" data-sample="A" aria-pressed="false">A 片 · 1.25 mm</button>
+  </div>
+  <div class="mf-options" role="group" aria-label="应变花栅圆直径">
+    <button type="button" data-gauge="0" aria-pressed="false">2.57 mm</button>
+    <button type="button" data-gauge="1" aria-pressed="true">5.13 mm</button>
+    <button type="button" data-gauge="2" aria-pressed="false">10.26 mm</button>
+  </div>
+  <div class="mf-reading" aria-live="polite" aria-atomic="true">
+    <div id="mf-ratio"></div>
+    <div class="mf-ruler" aria-hidden="true">
+      <div><span>薄件</span><span>中间厚度</span><span>厚件</span></div>
+      <i id="mf-pin"></i>
+      <b style="left:20%">0.25</b><b style="left:48%">0.60</b>
+    </div>
+    <div id="mf-class"></div>
+  </div>
+  <figcaption>用名义尺寸计算厚径比，灰色选项代表未测组合。换应变花时，孔径和进给步序也随之改变。两块试片用 5.13 毫米栅圆时各测了三处，其他搭配各测一处。</figcaption>
+</figure>
+
+<p>再看最薄的 A 片。1.25 毫米的板配 5.13 毫米的栅圆，比值是 0.244，属于薄件。换成 2.57 毫米的栅圆，比值变成 0.486，又进了中间档。两组反算结果仍能相互印证。最靠近表面的第一步有些分歧，约 0.05 毫米以后曲线更接近。<a href="https://link.springer.com/content/pdf/10.1007/s11340-024-01107-4.pdf#page=15">图 22、23</a>把这个细节也留了下来。</p>
+
+<h2>把同一块母板切薄，应力还应该一样吗？</h2>
+<p>有人可能会想到一个更省事的验证办法。既然喷丸工艺相同，就从同一块母板上取出几种厚度的试片，看看哪种算法能把它们算成同一条应力曲线。</p>
+<p>这恰好会把一个真实的变化当成误差消掉。</p>
+<p>论文用的是一块 20 毫米厚的 7050-T7451 铝合金板，单面喷丸。研究者保留喷丸面，用线切割从背面去掉不同厚度的材料，得到 A 到 D 四块试片。想象把其中一块刚切下来的薄片轻放在平台上。喷过丸的那一面还在，薄片却翘了起来。</p>
+<p>原来，表面的压应力由下面的材料一起平衡。切去背面的材料，留下的那一部分要重新满足力和力矩平衡。薄片可以伸缩，也可以弯曲。<strong>在钻第一个孔之前，待测的应力就已经变了。</strong></p>
+<p>研究者用轮廓仪扫过切割面。最薄的 A 片，纵向曲率半径只有 643 毫米。最厚的 D 片是 2210 毫米。半径越小，弯得越厉害。现在再去看四块试片的压应力峰值，就有了一条独立于钻孔读数的形状证据。</p>
+
+<figure class="mf-card" id="mf-results">
+  <div class="mf-prompt">四块试片，保留同一侧喷丸面</div>
+  <div class="mf-options" id="mf-directions" role="group" aria-label="选择测量方向" hidden>
+    <button type="button" data-dir="0" aria-pressed="true">纵向 · 轧制方向</button>
+    <button type="button" data-dir="1" aria-pressed="false">横向</button>
+  </div>
+  <div class="mf-chart" id="mf-chart" aria-live="polite" aria-atomic="true">
+    <div class="mf-head"><span>试片厚度</span><span>纵向压应力峰值</span><span>MPa</span></div>
+    <div class="mf-bar"><span>A　1.25 mm</span><span><i style="width:56.4%"></i></span><strong>−141</strong></div>
+    <div class="mf-bar"><span>B　1.50 mm</span><span><i style="width:68.4%"></i></span><strong>−171</strong></div>
+    <div class="mf-bar"><span>C　2.00 mm</span><span><i style="width:82%"></i></span><strong>−205</strong></div>
+    <div class="mf-bar"><span>D　3.00 mm</span><span><i style="width:87.2%"></i></span><strong>−218</strong></div>
+    <p id="mf-contrast">从 A 片到 D 片，纵向压应力峰值的绝对值增大了 77 兆帕。</p>
+  </div>
+  <figcaption>按论文图 7–11 及结果段落整理。厚度为名义值，栅圆直径均为 5.13 毫米，每片在三处测量。负号表示压应力，条形长度表示峰值的绝对值。各片的峰值不一定出现在同一深度。</figcaption>
+</figure>
+
+<h2>四条曲线越接近，算法反倒越可疑</h2>
+<p>先把刚才两组实验分开看。<strong>同一块试片换量具</strong>，希望不同尺寸的量具经过各自的标定，能读出相近的应力。<strong>同一块母板切出不同厚度的试片</strong>，试片已经各自弯曲、释放了不同程度的应力，反算应该能看见这种差别。</p>
+<p>作者从每块试片各挑出一组代表性读数，把同一份应变数据算了两遍。一遍考虑实际厚度，另一遍一律按厚件处理。翻到<a href="https://link.springer.com/article/10.1007/s11340-024-01107-4#Fig15">图 15、16</a>，后一种算法给出的压应力峰值在四种厚度下居然差不多。对最薄的 A 片，厚件算法把压应力峰值的幅度夸大了约 <strong>60 至 90 兆帕</strong>。</p>
+<p>这个数是两套算法处理同一组读数时的差额。要判断哪一种更接近试片中的应力，还得找一把别的尺子。</p>
+
+<h2>用母板预测薄片，最薄的一块还差多少？</h2>
+<p>作者在母板上做了五次钻孔测量，把平均应力剖面作为有限元模型的初始条件，分别保留四种厚度，让每块试片在模型里重新达到平衡。这样就能预测，取样以后还应剩下多少应力。</p>
+<p>对 3 毫米的 D 片，纵向压应力峰值的实测和预测都在 −220 兆帕附近。到了 1.25 毫米的 A 片，实测约 −140 兆帕，预测约 −190 兆帕，差了约 <strong>50 兆帕</strong>。再把整条纵向应力曲线逐深度比较，实测与预测的均方根差从 D 片的 12.56 兆帕升至 A 片的 43.26 兆帕。</p>
+<p>把四块试片一起看，2 和 3 毫米的两块与模型符合得较好。1.25 和 1.5 毫米的两块，在表面以下 0.15 毫米以内以及 0.3 至 0.6 毫米这一段，偏差都比较明显。</p>
+<p>前面的 60 至 90 兆帕，问的是换算法会怎样。这里的 50 兆帕，问的是实测峰值离模型预测还有多远。模型本身用到了母板的钻孔数据，还要对测不到的深部应力作假设。所以这个差额不能全记在仪器头上。</p>
+<details class="mf-check">
+  <summary>把试片夹得更紧，结果会更准吗？</summary>
+  <p>常规试验中，研究者用悬臂方式夹持，并垫上薄片，尽量保留试片原有的弯曲。后来他们又在 A 片上做了两次强夹持试验。浅层数据反而更靠近有限元预测。</p>
+  <p>有个细节不能跳过。第二次强夹持时，单是夹紧这一步，估算就引入了约 −83 兆帕的纵向表面应力。把夹持弯曲应力计入比较后，两种夹法的差别仍未完全消失。仅凭曲线更靠近预测值，还不能把压平薄片当成改进方案。见<a href="https://link.springer.com/article/10.1007/s11340-024-01107-4#Fig20">图 20、21</a>。</p>
+</details>
+
+<h2>换成三方向云纹干涉仪，能不能只钻一个孔？</h2>
+<p>读完这篇论文，我最想在实验室里试的是图 23 的另一种做法。</p>
+<p>应变花粘好以后，栅离孔心多远就定了。三方向云纹干涉仪保留了孔周的位移场。同一次停钻，沿着<a href="/posts/moire-around-a-hole/">第四篇绕孔读数</a>的办法，可以先从靠近孔边的一圈取点，再从更远的一圈取点。</p>
+<p>我会先把外圈数据留出来。用实测壁厚、局部曲率、孔形和夹持条件建立光学响应模型，只用内圈位移反算分层应力。然后把这组应力代回模型，<strong>预报外圈每次停钻时的三个方向位移</strong>，再打开留出的数据逐点比较。用同一组点、同一套权重，把有限厚度模型和厚件近似各做一次。</p>
+<p>这里即使把取点圆的直径选得和应变花栅圆一样大，前面的 0.25 和 0.60 也不能照搬。论文测的是平板上的释放应变，我们打算检验的是曲面上的位移投影。还得核查离面运动、测点配准和<a href="/posts/moire-depth-zero/">孔深零点</a>。两圈又共用一套原图，哪怕都吻合，也可能有共同的系统偏差。</p>
+<p>所以，下次有人问“3 毫米够不够厚”，我想先请他在云纹图上画两个圈。<strong>用内圈算出的应力，能把外圈的位移也算准吗？</strong></p>
+
+<aside class="mf-source" aria-label="文献和数据来源">
+  <strong>原文与图表</strong>
+  <p>M. C. Lakey 与 M. R. Hill，<a href="https://link.springer.com/article/10.1007/s11340-024-01107-4"><cite>Validation of Hole-Drilling Residual Stress Measurements in Workpieces of Various Thickness</cite></a>，<cite>Experimental Mechanics</cite>，64，1529–1544（2024）。</p>
+  <p>换栅圆的实验见图 6(b)、22、23，切片曲率与剖面均方根差见<a href="https://link.springer.com/content/pdf/10.1007/s11340-024-01107-4.pdf#page=9">表 6、7</a>。文中分类沿用研究所用的 E837-20。最后一节是据此提出的光学实验设想，尚未作实测验证。</p>
+</aside>
+</div>
+<script defer src="/assets/js/moire-finite-thickness.js"></script>
