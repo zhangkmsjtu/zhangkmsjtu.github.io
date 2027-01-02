@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="422" viewBox="0 0 780 422" role="img" aria-labelledby="title desc">
+  <title id="title">孔心向右偏了 80 微米，整圈平均仍为 100 纳米</title>
+  <desc id="desc">两条取样圆以十字为中心，真实孔心在右侧。半径四毫米的外圈左端距孔心 4.08 毫米，右端距孔心 3.92 毫米。两端向外的位移分别为 98.04 和 102.04 纳米。</desc>
+  <rect width="780" height="422" rx="12" fill="#f1f7f6"/>
+  <path d="M0 60V12Q0 0 12 0H768Q780 0 780 12V60Z" fill="#19374b"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" fill="#19374b">
+    <text x="390" y="40" font-size="28" font-weight="bold" fill="white">外圈平均　100 纳米</text>
+    <g transform="translate(390 214)">
+      <circle r="130" fill="#fff" stroke="#a63f16" stroke-width="3.5"/>
+      <circle r="65" fill="#e0f2ee" stroke="#006b62" stroke-width="3" stroke-dasharray="8 5"/>
+      <path d="M0 -130V-108M0 -72V77M0 114V130M-130 0H130" fill="none" stroke="#98afba" stroke-width="1.8"/>
+      <circle cx="18" r="32.5" fill="#19374b"/>
+      <path d="M-10 0H10M0 -10V10" stroke="#fff" stroke-width="3.5"/>
+      <circle cx="18" r="5.8" fill="#ffbc68"/>
+      <path d="M-132 0H-182M132 0H182" stroke="#a63f16" stroke-width="4.5"/>
+      <path d="M-193 0L-175 -10V10ZM193 0L175 -10V10Z" fill="#a63f16"/>
+      <g fill="#a63f16"><circle cx="-130" r="7"/><circle cx="130" r="7"/></g>
+      <g fill="#006b62"><circle cx="-65" r="5"/><circle cx="65" r="5"/></g>
+      <text y="-82" font-size="22" fill="#a63f16">4 mm</text>
+      <text y="105" font-size="22" fill="#006b62">2 mm</text>
+    </g>
+    <g font-size="23">
+      <text x="125" y="134">左端</text><text x="655" y="134">右端</text>
+      <text x="125" y="254">距孔心</text><text x="655" y="254">距孔心</text>
+      <text x="125" y="289">4.08 mm</text><text x="655" y="289">3.92 mm</text>
+    </g>
+    <g fill="#a63f16" font-weight="bold" font-size="31">
+      <text x="125" y="182">98.04 纳米</text><text x="655" y="182">102.04 纳米</text>
+    </g>
+    <path d="M32 362H748" stroke="#c5dcd8" stroke-width="1.5"/>
+    <circle cx="145" cy="391" r="14" fill="#19374b"/>
+    <path d="M137 391H153M145 383V399" stroke="white" stroke-width="3"/>
+    <circle cx="360" cy="391" r="14" fill="#19374b"/><circle cx="360" cy="391" r="6" fill="#ffbc68"/>
+    <g font-size="23" text-anchor="start">
+      <text x="171" y="399">取样圆心</text>
+      <text x="386" y="399">真实孔心向右偏 80 微米</text>
+    </g>
+  </g>
+</svg>

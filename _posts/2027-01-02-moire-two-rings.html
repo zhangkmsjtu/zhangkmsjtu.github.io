@@ -1,0 +1,108 @@
+---
+layout: single
+title: '孔心找偏了，为什么内外两圈的平均位移还能对上？'
+permalink: /posts/moire-two-rings/
+date: 2027-01-02 18:50:00 +0800
+categories: [实验力学, 光学测量]
+tags:
+  - 三方向云纹干涉仪
+  - 残余应力
+  - 钻孔法
+  - 孔心定位
+  - 全场位移
+mathjax: false
+excerpt: >-
+  <p>用内圈的 200 纳米，预报外圈的 100 纳米。打开留出的数据，平均值一分不差。可把外圈最右边和最左边的点单独拎出来，一个多了 2.04 纳米，一个少了 1.96 纳米。孔心到底在哪儿？</p>
+  <img src="/images/moire-two-rings.svg" alt="孔心向右偏了 80 微米，外圈左右两端读数不同，整圈平均仍为 100 纳米">
+---
+
+<p>假如只给我看两个数，我会把这次检验判成通过。内圈平均向外走了 200 纳米，按模型算，半径加倍，外圈应该走 100 纳米。打开事先留出的外圈数据，平均值正好是 100 纳米。</p>
+
+<link rel="stylesheet" href="/assets/css/moire-two-rings.css">
+<div id="moire-rings" lang="zh-CN">
+<p>可我在生成这组数据时，故意把孔心标错了 <strong>80 微米</strong>。</p>
+<p><a href="/posts/moire-finite-thickness/">第八篇</a>末尾，我提议用内圈反算应力，再去预报外圈的位移。写到“逐点比较”时，我想试一件事。要是图省事，先把一圈数据平均掉，究竟会丢掉什么？</p>
+
+<figure class="mg-hero">
+  <img src="/images/moire-two-rings.svg" width="780" height="422" alt="取样圆心在真实孔心左侧 80 微米。内圈半径 2 毫米，外圈半径 4 毫米。外圈左端向外移动 98.04 纳米，右端 102.04 纳米，整圈平均 100 纳米。">
+  <figcaption>同一个孔，两套圆心。两圈取样点都围着十字标记排布，位移却沿着从真实孔心出发的方向。图中放大了圆心间距，数字按实际偏移量计算。</figcaption>
+</figure>
+
+<h2>把光标停在外圈最右边</h2>
+<p>先把<a href="/posts/moire-depth-zero/">钻孔深度的零点</a>放到一边。取一块足够大的均匀各向同性弹性薄板，在两个方向施加相等的拉应力并保持远处载荷不变，钻一个半径 1 毫米的圆通孔。用钻后位移减去钻前位移。对这道有解析解的题，离真实孔心越近，材料向外走得越远。</p>
+<p>给题目配一组方便口算的数。离真实孔心 <em>ρ</em> 毫米的点，沿真实半径向外走 <strong>400 ÷ <em>ρ</em> 纳米</strong>。这是用来检验数据处理方法的模拟算例。实验室在薄壁曲面上逐层钻盲孔时，位移随半径的变化要另行标定。</p>
+<p>假设我在图上点出的孔心是 O，随后就绕着它取样。真实孔心 O′ 在它右边 0.08 毫米。以 O 为圆心画一个半径 4 毫米的圆，鼠标停在最右边。这个点离 O′ 只有 3.92 毫米，算出来是 <strong>102.04 纳米</strong>。移到最左边，距离变成 4.08 毫米，读数只有 <strong>98.04 纳米</strong>。</p>
+<p>这时有个小麻烦。把这两个数加起来除以二，明明是 100.04，怎么开头说正好是 100？</p>
+
+<h2>还差上、下两段圆弧</h2>
+<p>沿着<a href="/posts/moire-around-a-hole/">第四篇绕孔读数</a>的路线往上走。到了正上方，位移斜向左上。此处取样圆的半径竖直向上，只把竖直分量记入径向读数，得到 99.96 纳米。正下方也是 99.96 纳米。刚才多出来的那一点，在别的角度又少了回去。</p>
+<p>这里的“平均”有两个讲究。每一点都沿<strong>从 O 指向该点</strong>的方向投影，向外为正，向内为负。然后沿完整圆周按角度均匀平均。要是先求位移矢量的长度，就换了一道题。</p>
+
+<figure class="mg-card" id="mg-scan" hidden>
+  <div class="mg-prompt"><label for="mg-offset">真实孔心在十字标记的哪一侧？</label></div>
+  <div class="mg-control">
+    <input type="range" id="mg-offset" min="-120" max="120" step="10" value="80" aria-describedby="mg-readout">
+    <output for="mg-offset" id="mg-distance">向右 80 微米</output>
+  </div>
+  <div class="mg-plot">
+    <div class="mg-key"><span>内圈 2 mm</span><span>外圈 4 mm</span></div>
+    <svg viewBox="0 0 520 260" role="img" aria-label="从右端逆时针转一圈，显示各点径向读数减去本圈平均值后的差，单位为纳米">
+      <g class="mg-grid"><path d="M54 28H502 M54 74H502 M54 166H502 M54 212H502 M166 28V212 M278 28V212 M390 28V212"/></g>
+      <path class="mg-axis" d="M54 28V212 M54 120H502"/>
+      <g text-anchor="end"><text x="45" y="35">+14</text><text x="45" y="81">+7</text><text x="45" y="127">0</text><text x="45" y="173">−7</text><text x="45" y="219">−14</text></g>
+      <g text-anchor="middle"><text x="54" y="245">右</text><text x="166" y="245">上</text><text x="278" y="245">左</text><text x="390" y="245">下</text><text x="502" y="245">右</text></g>
+      <path id="mg-inner" class="mg-curve"/><path id="mg-outer" class="mg-curve"/>
+    </svg>
+    <div class="mg-unit">各点的径向位移减去本圈平均值（纳米）</div>
+  </div>
+  <div id="mg-readout" aria-live="polite"></div>
+  <figcaption>把滑块移到正中，两条线都落在零线上。再向左拖，原来偏大的那一侧变小了。内外圈的平均值始终是 200 和 100 纳米。</figcaption>
+</figure>
+
+<details class="mg-check">
+  <summary>为什么整圈积分恰好抵消？展开看推导</summary>
+  <p>取弹性模量 <em>E</em> = 65 GPa，泊松比 <em>ν</em> = 0.30，等双轴拉应力 <em>σ</em> = 20 MPa，孔半径 <em>a</em> = 1 mm。把钻前的均匀应力场扣掉，孔壁上需要叠加大小为 <em>σ</em> 的内压来卸去原有的径向拉应力。在 <a href="https://solidmechanics.org/Text/Chapter4_1/Chapter4_1.htm">Bower《Applied Mechanics of Solids》§4.1.9</a> 的圆筒解中令外压和轴向合力为零，外半径趋于无穷，得到释放位移 <em>u</em><sub>ρ</sub> = <em>K</em>/<em>ρ</em>。这里 <em>K</em> = (1 + <em>ν</em>)<em>σa</em>²/<em>E</em> = 0.0004 mm² = 400 nm·mm。</p>
+  <p>以 O 为原点，O′ 的坐标是 (<em>d</em>, 0)。取样点坐标为 (<em>r</em> cos θ, <em>r</em> sin θ)，θ 从右端逆时针量起。位移沿 O′ 到取样点的方向。把它投影到 O 的径向，得</p>
+  <p class="mg-math">u<sub>r</sub> = K (r − d cos θ) / (r² − 2rd cos θ + d²)。</p>
+  <p>取样圆完全包住孔，<em>r</em> &gt; <em>a</em> + |<em>d</em>|。记 <em>q</em> = <em>d</em>/<em>r</em>，用等比级数展开上式，得到</p>
+  <p class="mg-math">u<sub>r</sub> = (K/r) [1 + q cos θ + q² cos 2θ + q³ cos 3θ + …]。</p>
+  <p>每一项余弦在一整圈上的积分都为零，剩下的只有 <em>K/r</em>。因此即使标偏了孔心，用这道题的内圈均值反算，仍会得到正确的 20 MPa。这里说的是连续积分，有限个等角度采样点给出的是近似值。</p>
+</details>
+
+<h2>三路读数都能对上，哪一步出了偏差？</h2>
+<p>回到三方向云纹干涉仪。把同一点的三路读数换算到同一位移单位，对齐零点。按<a href="/posts/how-three-direction-moire-works/">第一篇</a>的布置，斜向读数应当等于水平、竖直两个读数之和除以 √2。这个关系里，根本没有用到孔心坐标。</p>
+<p>等到把水平和竖直位移投到径向，计算 <em>u</em><sub>x</sub> cos θ + <em>u</em><sub>y</sub> sin θ，才要回答“从哪儿往外看”。Wu、Lu 和 Han 在<a href="https://terpconnect.umd.edu/~bthan/paper/Residual/1998%20Wu%20-%20Residual%20stress%20part%201%20theory.pdf#page=3">云纹干涉与增量钻孔法的论文</a>中给出了同一半径上多点取样和投影的写法，见式（7）至（9）。三幅位移图可以彼此吻合，三幅图上也可以共同标错同一个孔心。</p>
+<p>还有一种常用的处理也会漏掉它。为了消掉照片之间的整体平移，拿右端的水平位移减去左端的水平位移。右端向右，左端向左，这一减，恰好把两端向外的读数<strong>加</strong>了起来。对孔心偏移最敏感的那一项，就这样和整体平移一起被消掉了。</p>
+
+<h2>右边多走了几纳米，也可能是整幅图往右挪了</h2>
+<p>我会先保留每个角度的读数。右半圈的点给正权重，左半圈给负权重，越接近正上、正下，权重越小。具体算法是把每个径向读数乘上 cos θ，沿整圈求平均，再乘 2。把这个数记作 <em>B</em>，它就是上面展开式里 cos θ 的系数。</p>
+<p>孔心向右偏 <em>d</em>，会给 <em>B</em> 贡献 <em>Kd/r</em>²。假如配准后还剩一个向右的整体平移 <em>t</em>，投到径向是 <em>t</em> cos θ，它在每一圈都给 <em>B</em> 添上同样的 <em>t</em>。所以半径加倍，<strong>孔心偏移贡献的部分只剩四分之一，平移贡献的部分原封不动。</strong></p>
+
+<figure class="mg-card" id="mg-compare" hidden>
+  <div class="mg-prompt">只看内圈的 B，能分清前两种情况吗？</div>
+  <div class="mg-options" role="group" aria-label="选择独立算例">
+    <button type="button" aria-pressed="true">孔心偏了</button>
+    <button type="button" aria-pressed="false">图平移了</button>
+    <button type="button" aria-pressed="false">两者叠加</button>
+  </div>
+  <div class="mg-result" aria-live="polite">
+    <div id="mg-given"></div>
+    <div class="mg-bars">
+      <div><span>内圈 B</span><span class="mg-track"><i id="mg-in-bar"></i></span><strong id="mg-in-b"></strong></div>
+      <div><span>外圈 B</span><span class="mg-track"><i id="mg-out-bar"></i></span><strong id="mg-out-b"></strong></div>
+    </div>
+    <div id="mg-answer"></div>
+  </div>
+  <figcaption>这里另设三组算例，柱长表示一阶余弦系数，单位为纳米。选“两者叠加”，看看外圈的这一项怎样消失。</figcaption>
+</figure>
+
+<p>代入开头的数，孔心向右偏 80 微米，内圈的 <em>B</em> 是 8 纳米，外圈是 2 纳米。要是孔心标得准，整幅图向右平移 8 纳米，内圈的 <em>B</em> 也是 8 纳米，外圈却仍有 8 纳米。<strong>内圈的 <em>B</em> 相同，外圈的 <em>B</em> 把两种原因分开了。</strong>如果内圈读数足够精细，也能找出区别。偏心会留下 0.32 纳米的二阶余弦分量，纯平移没有这一项。</p>
+<p>两圈相减，平移就消失了。用毫米和纳米代入，<em>d</em> = (8 − 2) ÷ [400 × (1/2² − 1/4²)] = 0.08 毫米。再试一次，让真实孔心仍在右边 80 微米，整幅图向左挪 2 纳米。内圈剩 6，外圈恰好为零。此时外圈的平均值和一阶项都符合居中的预期，最右端却还多出约 0.04 纳米。高阶项还在。</p>
+
+<h2>外圈还能拿来验算吗？</h2>
+<p>如果已经用外圈的 <em>B</em> 求过孔心，再拿同一个 <em>B</em> 证明孔心找得准，当然会对上。到这一步，我会另找一把尺子。</p>
+<p>实验时，留一张能看清孔缘的显微图，独立拟合孔心。把它映射回位移图，固定这个圆心，再用内圈反算，逐点预报外圈三路读数。想让内外圈一起参与拟合，就事先再留出第三圈。三圈共用原图，仍要提防共同的标定误差。</p>
+<p>真实的盲孔更复杂。在一项<a href="https://link.springer.com/article/10.1007/s43452-020-00068-4">三维数字图像相关法辅助钻孔的研究</a>中，研究者把孔心位置和刚体运动也放进了拟合，分别把计算区域截到孔半径的 2、3 和 4 倍，比较结果。回到我们的薄壁曲面构件，孔深、壁厚、曲率和约束都会改变响应。孔边如果缺了一段条纹，连上面用到的整圈抵消也未必成立。实测中出现左右不对称，值得查孔心，也得查应力梯度和缺失的圆弧。</p>
+<p>所以，下次看到“外圈平均值 100 纳米”，我想先看一眼平均之前那张图。<strong>右边多出来的两纳米，绕孔走一圈，是怎样被抵消的？</strong></p>
+</div>
+<script defer src="/assets/js/moire-two-rings.js"></script>
